@@ -6,19 +6,19 @@
   <p><em>你的文档，留在你的设备。</em></p>
 
   <p>
-    <a href="https://github.com/GITHUB_USERNAME/GITHUB_REPOSITORY/releases/tag/v0.3.0-beta"><img src="https://img.shields.io/badge/版本-v0.3.0 Beta-2563eb" alt="版本" /></a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.0-beta"><img src="https://img.shields.io/badge/版本-v0.3.0 Beta-2563eb" alt="版本" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/开源协议-GPL--3.0--only-green" alt="许可证 GPL-3.0-only" /></a>
-    <a href="https://github.com/GITHUB_USERNAME/GITHUB_REPOSITORY/releases/tag/v0.3.0-beta"><img src="https://img.shields.io/badge/大小-约_7.7_MB-orange" alt="文件大小约 7.7 MB（7.38 MiB）" /></a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.0-beta"><img src="https://img.shields.io/badge/大小-约_7.7_MB-orange" alt="文件大小约 7.7 MB（7.38 MiB）" /></a>
   </p>
 
   <p>
-    <a href="https://github.com/GITHUB_USERNAME/GITHUB_REPOSITORY/releases/download/v0.3.0-beta/MD-Studio-v0.3.0-Offline.html"><strong>【下载单文件离线版 HTML】</strong></a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/download/v0.3.0-beta/MD-Studio-v0.3.0-Offline.html"><strong>【下载单文件离线版 HTML】</strong></a>
     &nbsp;|&nbsp;
-    <a href="https://github.com/GITHUB_USERNAME/GITHUB_REPOSITORY/releases/tag/v0.3.0-beta">查看所有发行版本</a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.0-beta">查看所有发行版本</a>
     &nbsp;|&nbsp;
     <a href="docs/使用教程.md">使用教程</a>
     &nbsp;|&nbsp;
-    <a href="https://github.com/GITHUB_USERNAME/GITHUB_REPOSITORY/issues">问题反馈</a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/issues">问题反馈</a>
   </p>
 </div>
 
@@ -154,7 +154,7 @@ npm --prefix frontend run build:offline
 
 ## 意见反馈与贡献
 
-- 使用问题与 Bug 反馈：请提交 [GitHub Issues](https://github.com/GITHUB_USERNAME/GITHUB_REPOSITORY/issues)，反馈时请勿上传私人文档或账号密码，可使用「已脱敏的最小复现 Markdown」。
+- 使用问题与 Bug 反馈：请提交 [GitHub Issues](https://github.com/yanhuangmiao/MD-Studio/issues)，反馈时请勿上传私人文档或账号密码，可使用「已脱敏的最小复现 Markdown」。
 - 代码贡献：欢迎提交 Pull Request，请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 未来规划（简要）

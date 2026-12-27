@@ -15,8 +15,8 @@
 - 构建离线 HTML **不需要** Python 或任何后端服务。
 
 ```bash
-git clone https://github.com/GITHUB_USERNAME/GITHUB_REPOSITORY.git
-cd GITHUB_REPOSITORY
+git clone https://github.com/yanhuangmiao/MD-Studio.git
+cd MD-Studio
 npm --prefix frontend ci
 ```
 
