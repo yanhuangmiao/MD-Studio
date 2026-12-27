@@ -1,0 +1,139 @@
+{
+  "total_cases": 215,
+  "unique_ids": 215,
+  "id_range": [
+    "M001",
+    "M215"
+  ],
+  "category_count": 15,
+  "categories": [
+    {
+      "index": 1,
+      "category": "基础算术、分数、根号与上下标",
+      "count": 20,
+      "expected_ok": 20,
+      "expected_error": 0,
+      "expected_skip": 0
+    },
+    {
+      "index": 2,
+      "category": "微积分：极限、导数、积分与级数",
+      "count": 18,
+      "expected_ok": 18,
+      "expected_error": 0,
+      "expected_skip": 0
+    },
+    {
+      "index": 3,
+      "category": "线性代数：矩阵、行列式、向量与方程组",
+      "count": 17,
+      "expected_ok": 17,
+      "expected_error": 0,
+      "expected_skip": 0
+    },
+    {
+      "index": 4,
+      "category": "概率论与数理统计",
+      "count": 14,
+      "expected_ok": 14,
+      "expected_error": 0,
+      "expected_skip": 0
+    },
+    {
+      "index": 5,
+      "category": "物理学常用公式",
+      "count": 14,
+      "expected_ok": 14,
+      "expected_error": 0,
+      "expected_skip": 0
+    },
+    {
+      "index": 6,
+      "category": "机器学习与深度学习",
+      "count": 14,
+      "expected_ok": 14,
+      "expected_error": 0,
+      "expected_skip": 0
+    },
+    {
+      "index": 7,
+      "category": "多行公式、对齐环境与公式编号",
+      "count": 18,
+      "expected_ok": 18,
+      "expected_error": 0,
+      "expected_skip": 0
+    },
+    {
+      "index": 8,
+      "category": "中文公式与中文 LaTeX 混排",
+      "count": 12,
+      "expected_ok": 12,
+      "expected_error": 0,
+      "expected_skip": 0
+    },
+    {
+      "index": 9,
+      "category": "四种分隔符、货币区分与代码保护",
+      "count": 18,
+      "expected_ok": 17,
+      "expected_error": 0,
+      "expected_skip": 1
+    },
+    {
+      "index": 10,
+      "category": "超宽、超高与复杂矩阵边界",
+      "count": 10,
+      "expected_ok": 10,
+      "expected_error": 0,
+      "expected_skip": 0
+    },
+    {
+      "index": 11,
+      "category": "错误公式与异常输入反馈",
+      "count": 12,
+      "expected_ok": 3,
+      "expected_error": 7,
+      "expected_skip": 2
+    },
+    {
+      "index": 12,
+      "category": "AI 常见输出格式兼容",
+      "count": 12,
+      "expected_ok": 11,
+      "expected_error": 0,
+      "expected_skip": 1
+    },
+    {
+      "index": 13,
+      "category": "化学方程式与 mhchem 兼容",
+      "count": 10,
+      "expected_ok": 9,
+      "expected_error": 1,
+      "expected_skip": 0
+    },
+    {
+      "index": 14,
+      "category": "数学公式与 Markdown 元素混排",
+      "count": 14,
+      "expected_ok": 14,
+      "expected_error": 0,
+      "expected_skip": 0
+    },
+    {
+      "index": 15,
+      "category": "长文档多公式压力与一致性格式检查",
+      "count": 12,
+      "expected_ok": 12,
+      "expected_error": 0,
+      "expected_skip": 0
+    }
+  ],
+  "expected_ok": 203,
+  "expected_error": 8,
+  "expected_skip": 4,
+  "suite_results": {
+    "expected_ok_pass": 203,
+    "expected_error_detected": 8
+  },
+  "old_report_discrepancy_explanation": "cases.json 实测为 15 类共 215 个唯一案例（M001-M215）。旧版手工汇总分类数列 20/18/17/14/14/14/18/12/18/10/12/12/14/12/12 合计 217，原因是把第 13 类「化学方程式与 mhchem 兼容」实际 10 个误抄为 14（+4），把第 14 类「数学公式与 Markdown 元素混排」实际 14 个误抄为 12（-2），净差 +2。"
+}

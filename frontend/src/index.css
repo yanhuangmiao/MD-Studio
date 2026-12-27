@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f5f6f8;
+  --panel-bg: #ffffff;
+  --panel-subtle: #f8f9fb;
+  --editor-bg: #ffffff;
+  --border-subtle: #e5e7eb;
+  --text-primary: #18181b;
+  --text-muted: #6b7280;
+  --hover-bg: #f1f3f5;
+  --input-bg: #ffffff;
+  --toolbar-bg: rgba(255, 255, 255, 0.92);
+  color-scheme: light;
+}
+
+html.dark-ui {
+  --bg-canvas: #101218;
+  --panel-bg: #161922;
+  --panel-subtle: #1b1f2a;
+  --editor-bg: #14171f;
+  --border-subtle: #272c3a;
+  --text-primary: #e5e7eb;
+  --text-muted: #9ca3af;
+  --hover-bg: #232938;
+  --input-bg: #1b1f2b;
+  --toolbar-bg: rgba(22, 25, 34, 0.94);
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Inter", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 8px; }
+
+.btn-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: background-color .15s, transform .1s;
+  white-space: nowrap;
+}
+.btn-top:hover { background: var(--hover-bg); }
+.btn-top:active { transform: translateY(0.5px); }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  padding: 5px;
+  color: var(--text-muted);
+  transition: background-color .12s, color .12s;
+}
+.icon-btn:hover { background: var(--hover-bg); color: var(--text-primary); }
+
+.toolbar-input {
+  background: var(--input-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 4px 8px;
+  color: var(--text-primary);
+  outline: none;
+}
+.toolbar-input:focus { border-color: #3b82f6; }
+
+@media (max-width: 1023px) {
+  .icon-btn { padding: 7px; min-height: 34px; min-width: 34px; align-items: center; justify-content: center; }
+  .btn-top { padding: 8px 10px; min-height: 36px; }
+  input, select, textarea { font-size: max(14px, 1em); }
+}
+
+@media (max-width: 640px) {
+  .doc-page .katex-display-wrap, .doc-page .katex-display { max-width: 100%; overflow-x: auto; }
+  .cm-base64-chip { max-width: 230px !important; }
+}
+
+.cm-base64-expanded { background: rgba(59,130,246,.08); border-radius: 3px; word-break: break-all; }

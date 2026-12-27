@@ -1,0 +1,14 @@
+{
+  "name": "md-studio",
+  "version": "0.3.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "MD Studio - 单文件离线 Markdown 智能文档工坊（源码构建辅助脚本）",
+  "scripts": {
+    "setup": "npm --prefix frontend ci",
+    "dev": "npm --prefix frontend run dev",
+    "build:offline": "npm --prefix frontend run build:offline",
+    "notices": "python scripts/build_notices.py",
+    "test:math-stats": "python scripts/math_stats.py"
+  }
+}

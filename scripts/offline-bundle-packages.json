@@ -1,0 +1,17 @@
+{
+  "packages": [
+    "react", "react-dom", "scheduler",
+    "lucide-react", "dompurify", "diff",
+    "@quirekit/math-omml", "@quirekit/math", "katex", "fflate",
+    "@codemirror/theme-one-dark", "@codemirror/autocomplete", "@codemirror/commands",
+    "@codemirror/language", "@codemirror/search", "@codemirror/state", "@codemirror/view",
+    "@codemirror/streamparser", "@codemirror/lang-markdown", "@codemirror/lang-html",
+    "@codemirror/lang-css", "@codemirror/lang-javascript",
+    "@lezer/common", "@lezer/highlight", "@lezer/markdown", "@lezer/html", "@lezer/css", "@lezer/javascript", "@lezer/lr",
+    "@marijn/find-cluster-break", "style-mod", "crelt", "w3c-keyname",
+    "markdown-it", "markdown-it-task-lists", "markdown-it-mark", "markdown-it-sup", "markdown-it-sub",
+    "markdown-it-container", "markdown-it-footnote", "markdown-it-anchor",
+    "punycode.js", "mdurl", "linkify-it", "uc.micro",
+    "js-yaml", "html2canvas", "highlight.js", "mermaid", "docx", "entities"
+  ]
+}

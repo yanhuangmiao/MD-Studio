@@ -1,0 +1,3577 @@
+[
+  {
+    "id": "M001",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "add",
+    "tex": "a + b = c",
+    "delimiter": "$",
+    "markdown": "$a + b = c$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "basic"
+    ],
+    "omml": {
+      "text_contains": "abc"
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M002",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "sub",
+    "tex": "x - y = z",
+    "delimiter": "\\(",
+    "markdown": "\\(x - y = z\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "basic"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M003",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "mul",
+    "tex": "a \\times b = ab",
+    "delimiter": "$",
+    "markdown": "$a \\times b = ab$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "basic"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M004",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "div",
+    "tex": "a \\div b",
+    "delimiter": "$",
+    "markdown": "$a \\div b$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "basic"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M005",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "frac-simple",
+    "tex": "\\frac{a}{b}",
+    "delimiter": "$",
+    "markdown": "$\\frac{a}{b}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "frac"
+    ],
+    "omml": {
+      "frac_num": "a",
+      "frac_den": "b"
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M006",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "frac-nested",
+    "tex": "\\frac{\\frac{a}{b} + \\frac{c}{d}}{\\frac{e}{f}}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\frac{\\frac{a}{b} + \\frac{c}{d}}{\\frac{e}{f}}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "frac",
+      "nested"
+    ],
+    "omml": {
+      "frac_count_gte": 5
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M007",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "frac-coeff",
+    "tex": "\\frac{1}{2} + \\frac{3}{4} = \\frac{5}{4}",
+    "delimiter": "$",
+    "markdown": "$\\frac{1}{2} + \\frac{3}{4} = \\frac{5}{4}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "frac"
+    ],
+    "omml": {
+      "frac_count_gte": 3
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M008",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "sqrt",
+    "tex": "\\sqrt{2}",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\sqrt{2}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "rad"
+    ],
+    "omml": {
+      "rad": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M009",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "sqrt-n",
+    "tex": "\\sqrt[n]{x^{2}+1}",
+    "delimiter": "$",
+    "markdown": "$\\sqrt[n]{x^{2}+1}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "rad"
+    ],
+    "omml": {
+      "rad": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M010",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "sqrt-nested",
+    "tex": "\\sqrt{1 + \\sqrt{1 + \\sqrt{x}}}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\sqrt{1 + \\sqrt{1 + \\sqrt{x}}}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "rad",
+      "nested"
+    ],
+    "omml": {
+      "rad_count_gte": 3
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M011",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "sup",
+    "tex": "x^{2} + y^{2} = z^{2}",
+    "delimiter": "$",
+    "markdown": "$x^{2} + y^{2} = z^{2}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "sup"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M012",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "subscript",
+    "tex": "a_{1} + a_{2} + \\cdots + a_{n}",
+    "delimiter": "$",
+    "markdown": "$a_{1} + a_{2} + \\cdots + a_{n}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "sub"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M013",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "subsup",
+    "tex": "x_{i}^{2}",
+    "delimiter": "\\(",
+    "markdown": "\\(x_{i}^{2}\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "sub",
+      "sup"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M014",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "double-subsup",
+    "tex": "{{A^{2}}_{1}}^{(3)}_{j}",
+    "delimiter": "$",
+    "markdown": "${{A^{2}}_{1}}^{(3)}_{j}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "sub",
+      "sup"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M015",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "exp-e",
+    "tex": "e^{i\\pi} + 1 = 0",
+    "delimiter": "$$",
+    "markdown": "$$\ne^{i\\pi} + 1 = 0\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "exp"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M016",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "pow-frac",
+    "tex": "2^{\\frac{1}{n}}",
+    "delimiter": "$",
+    "markdown": "$2^{\\frac{1}{n}}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "exp",
+      "frac"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M017",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "log",
+    "tex": "\\log_{a}(xy) = \\log_{a} x + \\log_{a} y",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\log_{a}(xy) = \\log_{a} x + \\log_{a} y\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "log"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M018",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "ln-frac",
+    "tex": "\\ln\\left(\\frac{x+1}{x-1}\\right)",
+    "delimiter": "$",
+    "markdown": "$\\ln\\left(\\frac{x+1}{x-1}\\right)$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "log",
+      "frac"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M019",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "trig",
+    "tex": "\\sin^{2}\\theta + \\cos^{2}\\theta = 1",
+    "delimiter": "$",
+    "markdown": "$\\sin^{2}\\theta + \\cos^{2}\\theta = 1$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "trig"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M020",
+    "file": "01-basic.md",
+    "category": "基础算术、分数、根号与上下标",
+    "name": "trig-inverse",
+    "tex": "\\arctan x = \\tan^{-1} x",
+    "delimiter": "$",
+    "markdown": "$\\arctan x = \\tan^{-1} x$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "trig"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M021",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "lim",
+    "tex": "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1",
+    "delimiter": "$$",
+    "markdown": "$$\n\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "limit",
+      "frac"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M022",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "lim-infty",
+    "tex": "\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^{n} = e",
+    "delimiter": "$$",
+    "markdown": "$$\n\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^{n} = e\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "limit"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M023",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "deriv",
+    "tex": "\\frac{\\mathrm{d}y}{\\mathrm{d}x} = f'(x)",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\frac{\\mathrm{d}y}{\\mathrm{d}x} = f'(x)\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "deriv",
+      "frac"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M024",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "partial",
+    "tex": "\\frac{\\partial f}{\\partial x} + \\frac{\\partial f}{\\partial y} = 0",
+    "delimiter": "$$",
+    "markdown": "$$\n\\frac{\\partial f}{\\partial x} + \\frac{\\partial f}{\\partial y} = 0\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "partial"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M025",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "second-partial",
+    "tex": "\\frac{\\partial^{2} u}{\\partial x \\partial y}",
+    "delimiter": "$",
+    "markdown": "$\\frac{\\partial^{2} u}{\\partial x \\partial y}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "partial"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M026",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "integral-def",
+    "tex": "\\int_{a}^{b} f(x)\\,\\mathrm{d}x = F(b) - F(a)",
+    "delimiter": "$$",
+    "markdown": "$$\n\\int_{a}^{b} f(x)\\,\\mathrm{d}x = F(b) - F(a)\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "integral"
+    ],
+    "omml": {
+      "nary": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M027",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "integral-indef",
+    "tex": "\\int x e^{x}\\,\\mathrm{d}x = (x-1)e^{x} + C",
+    "delimiter": "\\(",
+    "markdown": "\\(\\int x e^{x}\\,\\mathrm{d}x = (x-1)e^{x} + C\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "integral"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M028",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "double-int",
+    "tex": "\\iint_{D} (x^{2}+y^{2})\\,\\mathrm{d}x\\,\\mathrm{d}y",
+    "delimiter": "$$",
+    "markdown": "$$\n\\iint_{D} (x^{2}+y^{2})\\,\\mathrm{d}x\\,\\mathrm{d}y\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "integral"
+    ],
+    "omml": {
+      "nary": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M029",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "triple-int",
+    "tex": "\\iiint_{V} \\rho(x,y,z)\\,\\mathrm{d}V",
+    "delimiter": "$$",
+    "markdown": "$$\n\\iiint_{V} \\rho(x,y,z)\\,\\mathrm{d}V\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "integral"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M030",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "contour-int",
+    "tex": "\\oint_{C} \\mathbf{F} \\cdot \\mathrm{d}\\mathbf{r} = \\iint_{S} (\\nabla \\times \\mathbf{F})\\cdot \\mathrm{d}\\mathbf{S}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\oint_{C} \\mathbf{F} \\cdot \\mathrm{d}\\mathbf{r} = \\iint_{S} (\\nabla \\times \\mathbf{F})\\cdot \\mathrm{d}\\mathbf{S}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "integral"
+    ],
+    "omml": {
+      "nary": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M031",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "line-int",
+    "tex": "\\int_{L} P(x,y)\\,\\mathrm{d}x + Q(x,y)\\,\\mathrm{d}y",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\int_{L} P(x,y)\\,\\mathrm{d}x + Q(x,y)\\,\\mathrm{d}y\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "integral"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M032",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "sum-inf",
+    "tex": "\\sum_{n=1}^{\\infty} \\frac{1}{n^{2}} = \\frac{\\pi^{2}}{6}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\sum_{n=1}^{\\infty} \\frac{1}{n^{2}} = \\frac{\\pi^{2}}{6}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "sum"
+    ],
+    "omml": {
+      "nary": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M033",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "sum-finite",
+    "tex": "\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}",
+    "delimiter": "$",
+    "markdown": "$\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "sum"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M034",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "prod",
+    "tex": "\\prod_{k=1}^{n} \\left(1 - \\frac{1}{k^{2}}\\right)",
+    "delimiter": "$$",
+    "markdown": "$$\n\\prod_{k=1}^{n} \\left(1 - \\frac{1}{k^{2}}\\right)\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "prod"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M035",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "taylor",
+    "tex": "f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x-a)^{n}",
+    "delimiter": "$$",
+    "markdown": "$$\nf(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x-a)^{n}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "series"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M036",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "fourier",
+    "tex": "f(x) \\sim \\frac{a_{0}}{2} + \\sum_{n=1}^{\\infty}\\left(a_{n}\\cos nx + b_{n}\\sin nx\\right)",
+    "delimiter": "$$",
+    "markdown": "$$\nf(x) \\sim \\frac{a_{0}}{2} + \\sum_{n=1}^{\\infty}\\left(a_{n}\\cos nx + b_{n}\\sin nx\\right)\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "series"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M037",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "laplace",
+    "tex": "\\mathcal{L}\\{f(t)\\} = \\int_{0}^{\\infty} e^{-st} f(t)\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\n\\mathcal{L}\\{f(t)\\} = \\int_{0}^{\\infty} e^{-st} f(t)\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "transform"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M038",
+    "file": "02-calculus.md",
+    "category": "微积分：极限、导数、积分与级数",
+    "name": "gradient",
+    "tex": "\\nabla f = \\left(\\frac{\\partial f}{\\partial x}, \\frac{\\partial f}{\\partial y}, \\frac{\\partial f}{\\partial z}\\right)",
+    "delimiter": "$",
+    "markdown": "$\\nabla f = \\left(\\frac{\\partial f}{\\partial x}, \\frac{\\partial f}{\\partial y}, \\frac{\\partial f}{\\partial z}\\right)$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "vector"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M039",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "matrix-plain",
+    "tex": "\\begin{matrix} a & b \\\\ c & d \\end{matrix}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{matrix} a & b \\\\ c & d \\end{matrix}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "matrix"
+    ],
+    "omml": {
+      "matrix": [
+        2,
+        2
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M040",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "pmatrix",
+    "tex": "\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 5 & 6 & 0 \\end{pmatrix}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 5 & 6 & 0 \\end{pmatrix}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "matrix"
+    ],
+    "omml": {
+      "matrix": [
+        3,
+        3
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M041",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "bmatrix",
+    "tex": "\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "matrix"
+    ],
+    "omml": {
+      "matrix": [
+        2,
+        2
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M042",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "Bmatrix",
+    "tex": "\\begin{Bmatrix} x \\\\ y \\end{Bmatrix}",
+    "delimiter": "$",
+    "markdown": "$\\begin{Bmatrix} x \\\\ y \\end{Bmatrix}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "matrix"
+    ],
+    "omml": {
+      "matrix": [
+        2,
+        1
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M043",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "vmatrix-det",
+    "tex": "\\det(A) = \\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc",
+    "delimiter": "$$",
+    "markdown": "$$\n\\det(A) = \\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "det",
+      "matrix"
+    ],
+    "omml": {
+      "matrix": [
+        2,
+        2
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M044",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "Vmatrix-norm",
+    "tex": "\\begin{Vmatrix} u \\\\ v \\end{Vmatrix}",
+    "delimiter": "$",
+    "markdown": "$\\begin{Vmatrix} u \\\\ v \\end{Vmatrix}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "norm"
+    ],
+    "omml": {
+      "matrix": [
+        2,
+        1
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M045",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "smallmatrix",
+    "tex": "M = \\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}",
+    "delimiter": "\\(",
+    "markdown": "\\(M = \\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "matrix"
+    ],
+    "omml": {
+      "matrix": [
+        2,
+        2
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M046",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "block-matrix",
+    "tex": "\\begin{pmatrix} A & B \\\\ C & D \\end{pmatrix}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{pmatrix} A & B \\\\ C & D \\end{pmatrix}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "block-matrix"
+    ],
+    "omml": {
+      "matrix": [
+        2,
+        2
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M047",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "large-matrix",
+    "tex": "\\begin{bmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1} & a_{m2} & \\cdots & a_{mn} \\end{bmatrix}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{bmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1} & a_{m2} & \\cdots & a_{mn} \\end{bmatrix}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "matrix",
+      "large"
+    ],
+    "omml": {
+      "matrix": [
+        4,
+        4
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M048",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "identity",
+    "tex": "I_{n} = \\mathrm{diag}(1, 1, \\ldots, 1)",
+    "delimiter": "$",
+    "markdown": "$I_{n} = \\mathrm{diag}(1, 1, \\ldots, 1)$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "matrix"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M049",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "transpose",
+    "tex": "A^{\\mathrm{T}}_{ij} = A_{ji}",
+    "delimiter": "$",
+    "markdown": "$A^{\\mathrm{T}}_{ij} = A_{ji}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "transpose"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M050",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "inverse",
+    "tex": "A^{-1} = \\frac{1}{\\det A} \\operatorname{adj}(A)",
+    "delimiter": "\\[",
+    "markdown": "\\[\nA^{-1} = \\frac{1}{\\det A} \\operatorname{adj}(A)\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "inverse"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M051",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "eigen",
+    "tex": "\\det(A - \\lambda I) = 0",
+    "delimiter": "$",
+    "markdown": "$\\det(A - \\lambda I) = 0$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "eigen"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M052",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "vector-col",
+    "tex": "\\mathbf{v} = \\begin{pmatrix} v_1 \\\\ v_2 \\\\ v_3 \\end{pmatrix}",
+    "delimiter": "\\(",
+    "markdown": "\\(\\mathbf{v} = \\begin{pmatrix} v_1 \\\\ v_2 \\\\ v_3 \\end{pmatrix}\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "vector"
+    ],
+    "omml": {
+      "matrix": [
+        3,
+        1
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M053",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "inner-product",
+    "tex": "\\langle u, v \\rangle = \\sum_{i=1}^{n} u_i v_i",
+    "delimiter": "$",
+    "markdown": "$\\langle u, v \\rangle = \\sum_{i=1}^{n} u_i v_i$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "vector"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M054",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "norm-vec",
+    "tex": "\\left\\| \\mathbf{x} \\right\\|_2 = \\sqrt{x_1^{2} + x_2^{2} + \\cdots + x_n^{2}}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\left\\| \\mathbf{x} \\right\\|_2 = \\sqrt{x_1^{2} + x_2^{2} + \\cdots + x_n^{2}}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "norm"
+    ],
+    "omml": {
+      "rad": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M055",
+    "file": "03-linear-algebra.md",
+    "category": "线性代数：矩阵、行列式、向量与方程组",
+    "name": "system-cases",
+    "tex": "\\begin{cases} x + y = 5 \\\\ 2x - y = 1 \\end{cases}",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\begin{cases} x + y = 5 \\\\ 2x - y = 1 \\end{cases}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "cases"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M056",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "mean",
+    "tex": "\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+    "delimiter": "$",
+    "markdown": "$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stats"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M057",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "variance",
+    "tex": "\\sigma^{2} = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^{2}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\sigma^{2} = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^{2}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stats"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M058",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "std",
+    "tex": "s = \\sqrt{\\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^{2}}",
+    "delimiter": "\\[",
+    "markdown": "\\[\ns = \\sqrt{\\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^{2}}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stats",
+      "rad"
+    ],
+    "omml": {
+      "rad": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M059",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "binom",
+    "tex": "P(X = k) = \\binom{n}{k} p^{k}(1-p)^{n-k}",
+    "delimiter": "$",
+    "markdown": "$P(X = k) = \\binom{n}{k} p^{k}(1-p)^{n-k}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stats"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M060",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "binom-latex",
+    "tex": "P(X=k) = C_{n}^{k} p^{k} (1-p)^{n-k}",
+    "delimiter": "$",
+    "markdown": "$P(X=k) = C_{n}^{k} p^{k} (1-p)^{n-k}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stats"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M061",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "normal-pdf",
+    "tex": "f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} \\exp\\left(-\\frac{(x-\\mu)^{2}}{2\\sigma^{2}}\\right)",
+    "delimiter": "$$",
+    "markdown": "$$\nf(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} \\exp\\left(-\\frac{(x-\\mu)^{2}}{2\\sigma^{2}}\\right)\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stats"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M062",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "bayes",
+    "tex": "P(A \\mid B) = \\frac{P(B \\mid A)\\,P(A)}{P(B)}",
+    "delimiter": "\\(",
+    "markdown": "\\(P(A \\mid B) = \\frac{P(B \\mid A)\\,P(A)}{P(B)}\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stats",
+      "bayes"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M063",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "expected",
+    "tex": "\\mathbb{E}[X] = \\int_{-\\infty}^{\\infty} x f(x)\\,\\mathrm{d}x",
+    "delimiter": "$$",
+    "markdown": "$$\n\\mathbb{E}[X] = \\int_{-\\infty}^{\\infty} x f(x)\\,\\mathrm{d}x\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "expect"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M064",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "conditional",
+    "tex": "\\mathbb{E}[X \\mid Y=y] = \\int x\\, f_{X \\mid Y}(x \\mid y)\\,\\mathrm{d}x",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\mathbb{E}[X \\mid Y=y] = \\int x\\, f_{X \\mid Y}(x \\mid y)\\,\\mathrm{d}x\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "expect"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M065",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "cov",
+    "tex": "\\operatorname{Cov}(X,Y) = \\mathbb{E}[XY] - \\mathbb{E}[X]\\mathbb{E}[Y]",
+    "delimiter": "$",
+    "markdown": "$\\operatorname{Cov}(X,Y) = \\mathbb{E}[XY] - \\mathbb{E}[X]\\mathbb{E}[Y]$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stats"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M066",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "corr",
+    "tex": "\\rho_{XY} = \\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X \\sigma_Y}",
+    "delimiter": "$",
+    "markdown": "$\\rho_{XY} = \\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X \\sigma_Y}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stats"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M067",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "poisson",
+    "tex": "P(X=k) = \\frac{\\lambda^{k} e^{-\\lambda}}{k!}",
+    "delimiter": "\\(",
+    "markdown": "\\(P(X=k) = \\frac{\\lambda^{k} e^{-\\lambda}}{k!}\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stats"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M068",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "entropy",
+    "tex": "H(X) = -\\sum_{i} p(x_i)\\log_2 p(x_i)",
+    "delimiter": "$",
+    "markdown": "$H(X) = -\\sum_{i} p(x_i)\\log_2 p(x_i)$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "info"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M069",
+    "file": "04-statistics.md",
+    "category": "概率论与数理统计",
+    "name": "kl",
+    "tex": "D_{\\mathrm{KL}}(P\\|Q) = \\sum_{x} P(x)\\log\\frac{P(x)}{Q(x)}",
+    "delimiter": "$$",
+    "markdown": "$$\nD_{\\mathrm{KL}}(P\\|Q) = \\sum_{x} P(x)\\log\\frac{P(x)}{Q(x)}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "info"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M070",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "newton",
+    "tex": "F = m a = m \\frac{\\mathrm{d}^{2}\\mathbf{r}}{\\mathrm{d}t^{2}}",
+    "delimiter": "$",
+    "markdown": "$F = m a = m \\frac{\\mathrm{d}^{2}\\mathbf{r}}{\\mathrm{d}t^{2}}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M071",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "energy",
+    "tex": "E = mc^{2}",
+    "delimiter": "\\(",
+    "markdown": "\\(E = mc^{2}\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M072",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "rel-energy",
+    "tex": "E^{2} = (pc)^{2} + (mc^{2})^{2}",
+    "delimiter": "$",
+    "markdown": "$E^{2} = (pc)^{2} + (mc^{2})^{2}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M073",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "schrodinger",
+    "tex": "i\\hbar\\frac{\\partial}{\\partial t}\\Psi(\\mathbf{r},t) = \\hat{H}\\Psi(\\mathbf{r},t)",
+    "delimiter": "$$",
+    "markdown": "$$\ni\\hbar\\frac{\\partial}{\\partial t}\\Psi(\\mathbf{r},t) = \\hat{H}\\Psi(\\mathbf{r},t)\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M074",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "planck",
+    "tex": "E = h\\nu = \\frac{hc}{\\lambda}",
+    "delimiter": "$",
+    "markdown": "$E = h\\nu = \\frac{hc}{\\lambda}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M075",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "maxwell-gauss",
+    "tex": "\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_{0}}",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\nabla \\cdot \\mathbf{E} = \\frac{\\rho}{\\varepsilon_{0}}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M076",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "maxwell-faraday",
+    "tex": "\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M077",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "lorentz",
+    "tex": "\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B})",
+    "delimiter": "$",
+    "markdown": "$\\mathbf{F} = q(\\mathbf{E} + \\mathbf{v} \\times \\mathbf{B})$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M078",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "wave-eq",
+    "tex": "\\frac{\\partial^{2} u}{\\partial t^{2}} = c^{2}\\nabla^{2} u",
+    "delimiter": "$$",
+    "markdown": "$$\n\\frac{\\partial^{2} u}{\\partial t^{2}} = c^{2}\\nabla^{2} u\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M079",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "lagrangian",
+    "tex": "\\mathcal{L} = T - V, \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial \\mathcal{L}}{\\partial \\dot{q}_{i}} - \\frac{\\partial \\mathcal{L}}{\\partial q_{i}} = 0",
+    "delimiter": "$$",
+    "markdown": "$$\n\\mathcal{L} = T - V, \\qquad \\frac{\\mathrm{d}}{\\mathrm{d}t}\\frac{\\partial \\mathcal{L}}{\\partial \\dot{q}_{i}} - \\frac{\\partial \\mathcal{L}}{\\partial q_{i}} = 0\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M080",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "boltzmann",
+    "tex": "S = k_{\\mathrm{B}} \\ln \\Omega",
+    "delimiter": "\\(",
+    "markdown": "\\(S = k_{\\mathrm{B}} \\ln \\Omega\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M081",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "uncertainty",
+    "tex": "\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}",
+    "delimiter": "$",
+    "markdown": "$\\Delta x\\,\\Delta p \\ge \\frac{\\hbar}{2}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M082",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "blackbody",
+    "tex": "B(\\nu,T) = \\frac{2h\\nu^{3}}{c^{2}}\\frac{1}{e^{h\\nu/(k_{\\mathrm{B}}T)} - 1}",
+    "delimiter": "$$",
+    "markdown": "$$\nB(\\nu,T) = \\frac{2h\\nu^{3}}{c^{2}}\\frac{1}{e^{h\\nu/(k_{\\mathrm{B}}T)} - 1}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M083",
+    "file": "05-physics.md",
+    "category": "物理学常用公式",
+    "name": "ohm",
+    "tex": "V = IR, \\quad P = VI = I^{2}R = \\frac{V^{2}}{R}",
+    "delimiter": "$",
+    "markdown": "$V = IR, \\quad P = VI = I^{2}R = \\frac{V^{2}}{R}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "physics"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M084",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "sigmoid",
+    "tex": "\\sigma(z) = \\frac{1}{1 + e^{-z}}",
+    "delimiter": "$",
+    "markdown": "$\\sigma(z) = \\frac{1}{1 + e^{-z}}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M085",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "softmax",
+    "tex": "p_i = \\frac{e^{z_i}}{\\sum_{j=1}^{K} e^{z_j}}",
+    "delimiter": "$$",
+    "markdown": "$$\np_i = \\frac{e^{z_i}}{\\sum_{j=1}^{K} e^{z_j}}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M086",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "cross-entropy",
+    "tex": "\\mathcal{L}_{\\mathrm{CE}} = -\\sum_{i=1}^{N} y_i \\log \\hat{y}_i",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\mathcal{L}_{\\mathrm{CE}} = -\\sum_{i=1}^{N} y_i \\log \\hat{y}_i\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M087",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "mse",
+    "tex": "\\mathrm{MSE} = \\frac{1}{n}\\sum_{i=1}^{n}(y_i - \\hat{y}_i)^{2}",
+    "delimiter": "$",
+    "markdown": "$\\mathrm{MSE} = \\frac{1}{n}\\sum_{i=1}^{n}(y_i - \\hat{y}_i)^{2}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M088",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "gradient-descent",
+    "tex": "\\theta_{t+1} = \\theta_{t} - \\eta \\nabla_{\\theta}\\mathcal{L}(\\theta_t)",
+    "delimiter": "\\(",
+    "markdown": "\\(\\theta_{t+1} = \\theta_{t} - \\eta \\nabla_{\\theta}\\mathcal{L}(\\theta_t)\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M089",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "adam-m",
+    "tex": "m_t = \\beta_1 m_{t-1} + (1-\\beta_1)g_t",
+    "delimiter": "$",
+    "markdown": "$m_t = \\beta_1 m_{t-1} + (1-\\beta_1)g_t$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M090",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "adam-v",
+    "tex": "\\hat{m}_t = \\frac{m_t}{1 - \\beta_1^{t}}, \\quad \\hat{v}_t = \\frac{v_t}{1 - \\beta_2^{t}}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\hat{m}_t = \\frac{m_t}{1 - \\beta_1^{t}}, \\quad \\hat{v}_t = \\frac{v_t}{1 - \\beta_2^{t}}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M091",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "svm",
+    "tex": "\\min_{\\mathbf{w},b} \\frac{1}{2}\\|\\mathbf{w}\\|^{2} \\quad \\text{s.t. } y_i(\\mathbf{w}^{\\mathrm{T}}\\mathbf{x}_i + b) \\ge 1",
+    "delimiter": "$$",
+    "markdown": "$$\n\\min_{\\mathbf{w},b} \\frac{1}{2}\\|\\mathbf{w}\\|^{2} \\quad \\text{s.t. } y_i(\\mathbf{w}^{\\mathrm{T}}\\mathbf{x}_i + b) \\ge 1\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml",
+      "chinese-cond"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M092",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "ridge",
+    "tex": "\\hat{\\beta} = (\\mathbf{X}^{\\mathrm{T}}\\mathbf{X} + \\lambda I)^{-1}\\mathbf{X}^{\\mathrm{T}}\\mathbf{y}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\hat{\\beta} = (\\mathbf{X}^{\\mathrm{T}}\\mathbf{X} + \\lambda I)^{-1}\\mathbf{X}^{\\mathrm{T}}\\mathbf{y}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M093",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "pca",
+    "tex": "\\mathbf{w}^{*} = \\arg\\max_{\\|\\mathbf{w}\\|=1} \\mathbf{w}^{\\mathrm{T}}\\Sigma\\mathbf{w}",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\mathbf{w}^{*} = \\arg\\max_{\\|\\mathbf{w}\\|=1} \\mathbf{w}^{\\mathrm{T}}\\Sigma\\mathbf{w}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M094",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "attention",
+    "tex": "\\operatorname{Attention}(Q,K,V) = \\operatorname{softmax}\\left(\\frac{QK^{\\mathrm{T}}}{\\sqrt{d_k}}\\right)V",
+    "delimiter": "$$",
+    "markdown": "$$\n\\operatorname{Attention}(Q,K,V) = \\operatorname{softmax}\\left(\\frac{QK^{\\mathrm{T}}}{\\sqrt{d_k}}\\right)V\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml",
+      "attention"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M095",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "kl-loss",
+    "tex": "\\mathcal{L} = \\mathrm{KL}(q_{\\phi}(z\\mid x)\\,\\|\\,p(z))",
+    "delimiter": "$",
+    "markdown": "$\\mathcal{L} = \\mathrm{KL}(q_{\\phi}(z\\mid x)\\,\\|\\,p(z))$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M096",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "vae-elbo",
+    "tex": "\\mathcal{L}_{\\mathrm{ELBO}} = \\mathbb{E}_{q_{\\phi}}\\left[\\log p_{\\theta}(x\\mid z)\\right] - D_{\\mathrm{KL}}(q_{\\phi}(z\\mid x)\\,\\|\\,p(z))",
+    "delimiter": "$$",
+    "markdown": "$$\n\\mathcal{L}_{\\mathrm{ELBO}} = \\mathbb{E}_{q_{\\phi}}\\left[\\log p_{\\theta}(x\\mid z)\\right] - D_{\\mathrm{KL}}(q_{\\phi}(z\\mid x)\\,\\|\\,p(z))\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M097",
+    "file": "06-machine-learning.md",
+    "category": "机器学习与深度学习",
+    "name": "bayes-lr",
+    "tex": "P(y\\mid x) = \\frac{P(x\\mid y)P(y)}{\\sum_{y'} P(x\\mid y')P(y')}",
+    "delimiter": "$$",
+    "markdown": "$$\nP(y\\mid x) = \\frac{P(x\\mid y)P(y)}{\\sum_{y'} P(x\\mid y')P(y')}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ml"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M098",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "aligned-env",
+    "tex": "\\begin{aligned} f(x) &= (x+1)^{2} \\\\ &= x^{2} + 2x + 1 \\end{aligned}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{aligned} f(x) &= (x+1)^{2} \\\\ &= x^{2} + 2x + 1 \\end{aligned}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "aligned"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M099",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "align-env",
+    "tex": "\\begin{align} a &= b + c \\\\ d &= e + f \\end{align}",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\begin{align} a &= b + c \\\\ d &= e + f \\end{align}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "align"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M100",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "align-star",
+    "tex": "\\begin{align*} \\int_0^1 x\\,\\mathrm{d}x &= \\left[\\frac{x^{2}}{2}\\right]_0^1 = \\frac{1}{2} \\end{align*}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{align*} \\int_0^1 x\\,\\mathrm{d}x &= \\left[\\frac{x^{2}}{2}\\right]_0^1 = \\frac{1}{2} \\end{align*}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "align"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M101",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "equation-env",
+    "tex": "\\begin{equation} E = mc^{2} \\end{equation}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{equation} E = mc^{2} \\end{equation}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "equation"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M102",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "equation-star",
+    "tex": "\\begin{equation*} \\nabla \\cdot \\mathbf{B} = 0 \\end{equation*}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{equation*} \\nabla \\cdot \\mathbf{B} = 0 \\end{equation*}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "equation"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M103",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "gathered",
+    "tex": "\\begin{gathered} x + y = 1 \\\\ x - y = 0 \\end{gathered}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{gathered} x + y = 1 \\\\ x - y = 0 \\end{gathered}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "gathered"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M104",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "gather",
+    "tex": "\\begin{gather} H = -1 \\\\ G = 2 \\end{gather}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{gather} H = -1 \\\\ G = 2 \\end{gather}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "gather"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M105",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "split",
+    "tex": "\\begin{split} (a+b)^{3} &= a^{3} + 3a^{2}b \\\\ &\\quad + 3ab^{2} + b^{3} \\end{split}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{split} (a+b)^{3} &= a^{3} + 3a^{2}b \\\\ &\\quad + 3ab^{2} + b^{3} \\end{split}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "split"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M106",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "multiline-parens",
+    "tex": "\\[\n\\frac{-b \\pm \\sqrt{b^{2} - 4ac}}{2a}\n\\]",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\frac{-b \\pm \\sqrt{b^{2} - 4ac}}{2a}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "delim",
+      "multiline"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M107",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "multiline-dollars",
+    "tex": "$$\n\\begin{aligned}\n\\nabla \\cdot \\mathbf{E} &= \\frac{\\rho}{\\varepsilon_0} \\\\\n\\nabla \\cdot \\mathbf{B} &= 0\n\\end{aligned}\n$$",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{aligned}\n\\nabla \\cdot \\mathbf{E} &= \\frac{\\rho}{\\varepsilon_0} \\\\\n\\nabla \\cdot \\mathbf{B} &= 0\n\\end{aligned}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "delim",
+      "multiline"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M108",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "tag-number",
+    "tex": "\\int_{-\\infty}^{\\infty} e^{-x^{2}}\\,\\mathrm{d}x = \\sqrt{\\pi} \\tag{1}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\int_{-\\infty}^{\\infty} e^{-x^{2}}\\,\\mathrm{d}x = \\sqrt{\\pi} \\tag{1}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "tag"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M109",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "eqref-text",
+    "tex": "如公式 (1) 所示，高斯积分结果为 $\\sqrt{\\pi}$。",
+    "delimiter": "$",
+    "markdown": "如公式 (1) 所示，高斯积分结果为 $\\sqrt{\\pi}$。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "ref-text"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 1
+  },
+  {
+    "id": "M110",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "overbrace",
+    "tex": "\\underbrace{x + x + \\cdots + x}_{n\\text{ 个}} = nx",
+    "delimiter": "$$",
+    "markdown": "$$\n\\underbrace{x + x + \\cdots + x}_{n\\text{ 个}} = nx\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "brace",
+      "chinese"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M111",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "overbrace-en",
+    "tex": "\\overbrace{1 + 2 + \\cdots + n}^{\\text{sum}} = \\frac{n(n+1)}{2}",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\overbrace{1 + 2 + \\cdots + n}^{\\text{sum}} = \\frac{n(n+1)}{2}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "brace"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M112",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "substack",
+    "tex": "\\sum_{\\substack{1 \\le i \\le n \\\\ i \\text{ 为奇数}}} i = k^{2}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\sum_{\\substack{1 \\le i \\le n \\\\ i \\text{ 为奇数}}} i = k^{2}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "substack",
+      "chinese"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M113",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "inline-aligned",
+    "tex": "推导过程：$\\begin{aligned} a^{2}-b^{2} &= (a-b)(a+b) \\end{aligned}$ 证毕。",
+    "delimiter": "$",
+    "markdown": "推导过程：$\\begin{aligned} a^{2}-b^{2} &= (a-b)(a+b) \\end{aligned}$ 证毕。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "aligned",
+      "inline"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 1
+  },
+  {
+    "id": "M114",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "cases-multi",
+    "tex": "f(x) = \\begin{cases} x^{2}, & x \\ge 0 \\\\ -x, & x < 0 \\end{cases}",
+    "delimiter": "$$",
+    "markdown": "$$\nf(x) = \\begin{cases} x^{2}, & x \\ge 0 \\\\ -x, & x < 0 \\end{cases}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "cases"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M115",
+    "file": "07-multiline.md",
+    "category": "多行公式、对齐环境与公式编号",
+    "name": "dcases",
+    "tex": "\\begin{cases} u_t = u_{xx} \\\\ u(0,t) = 0 \\end{cases}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{cases} u_t = u_{xx} \\\\ u(0,t) = 0 \\end{cases}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "cases"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M116",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-text",
+    "tex": "S_{\\text{面积}} = \\pi r^{2}",
+    "delimiter": "$",
+    "markdown": "$S_{\\text{面积}} = \\pi r^{2}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chinese",
+      "text"
+    ],
+    "omml": {
+      "has_chinese": "面积"
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M117",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-cdot",
+    "tex": "\\text{速度} = \\frac{\\text{路程}}{\\text{时间}}",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\text{速度} = \\frac{\\text{路程}}{\\text{时间}}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chinese",
+      "frac"
+    ],
+    "omml": {
+      "has_chinese": "速度"
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M118",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-where",
+    "tex": "其中 $v_{\\text{平均}}$ 表示平均速度，$t_{\\text{总}}$ 表示总时间。",
+    "delimiter": "$",
+    "markdown": "其中 $v_{\\text{平均}}$ 表示平均速度，$t_{\\text{总}}$ 表示总时间。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "chinese"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 2
+  },
+  {
+    "id": "M119",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-no-space",
+    "tex": "我们知道$E=mc^{2}$是质能方程，而$\\Delta E$表示能量变化。",
+    "delimiter": "$",
+    "markdown": "我们知道$E=mc^{2}$是质能方程，而$\\Delta E$表示能量变化。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "chinese",
+      "no-space"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 2
+  },
+  {
+    "id": "M120",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-chem-mix",
+    "tex": "反应 $\\mathrm{H}_{2}\\mathrm{O}$ 在常温下为液态。",
+    "delimiter": "$",
+    "markdown": "反应 $\\mathrm{H}_{2}\\mathrm{O}$ 在常温下为液态。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "chinese"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 1
+  },
+  {
+    "id": "M121",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-matrix-label",
+    "tex": "\\mathbf{A}_{\\text{系数矩阵}} \\mathbf{x}_{\\text{未知量}} = \\mathbf{b}_{\\text{常数项}}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\mathbf{A}_{\\text{系数矩阵}} \\mathbf{x}_{\\text{未知量}} = \\mathbf{b}_{\\text{常数项}}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chinese"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M122",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-lim",
+    "tex": "\\lim_{n \\to \\infty} a_n = A \\iff \\text{对任意 } \\varepsilon > 0,\\text{ 存在 } N,\\text{ 使得 } n>N \\text{ 时 } |a_n - A| < \\varepsilon",
+    "delimiter": "$$",
+    "markdown": "$$\n\\lim_{n \\to \\infty} a_n = A \\iff \\text{对任意 } \\varepsilon > 0,\\text{ 存在 } N,\\text{ 使得 } n>N \\text{ 时 } |a_n - A| < \\varepsilon\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chinese",
+      "epsilon"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M123",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-derivative",
+    "tex": "\\text{边际成本 } MC = \\frac{\\mathrm{d}C}{\\mathrm{d}Q}",
+    "delimiter": "$",
+    "markdown": "$\\text{边际成本 } MC = \\frac{\\mathrm{d}C}{\\mathrm{d}Q}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chinese",
+      "econ"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M124",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-prob",
+    "tex": "P(\\text{命中目标}) = 1 - (1-p)^{n}",
+    "delimiter": "\\(",
+    "markdown": "\\(P(\\text{命中目标}) = 1 - (1-p)^{n}\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chinese"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M125",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-set",
+    "tex": "A \\cap B = \\{ x \\mid x \\in A \\text{ 且 } x \\in B \\}",
+    "delimiter": "$$",
+    "markdown": "$$\nA \\cap B = \\{ x \\mid x \\in A \\text{ 且 } x \\in B \\}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chinese",
+      "set"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M126",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-sum",
+    "tex": "\\text{总和} = \\sum_{k=1}^{\\text{项数}} a_k",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\text{总和} = \\sum_{k=1}^{\\text{项数}} a_k\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chinese"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M127",
+    "file": "08-chinese.md",
+    "category": "中文公式与中文 LaTeX 混排",
+    "name": "ch-greek",
+    "tex": "\\alpha_{\\text{显著性水平}} = 0.05",
+    "delimiter": "$",
+    "markdown": "$\\alpha_{\\text{显著性水平}} = 0.05$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chinese",
+      "greek"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M128",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "dollar-basic",
+    "tex": "\\frac{1}{2}",
+    "delimiter": "$",
+    "markdown": "$\\frac{1}{2}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "delim-dollar"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M129",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "dollardouble-basic",
+    "tex": "\\frac{1}{2}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\frac{1}{2}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "delim-ddollar"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M130",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "paren-basic",
+    "tex": "x \\in \\mathbb{R}",
+    "delimiter": "\\(",
+    "markdown": "\\(x \\in \\mathbb{R}\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "delim-paren"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M131",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "bracket-basic",
+    "tex": "\\sum_{k=0}^{n} k^{2} = \\frac{n(n+1)(2n+1)}{6}",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\sum_{k=0}^{n} k^{2} = \\frac{n(n+1)(2n+1)}{6}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "delim-bracket"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M132",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "currency-zh",
+    "tex": "商品原价为 $20 元，折后价为 $15 元。",
+    "delimiter": "$",
+    "markdown": "商品原价为 $20 元，折后价为 $15 元。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "currency"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 0
+  },
+  {
+    "id": "M133",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "currency-en",
+    "tex": "The price rose from $5 to $10 in one hour, and then to $25.",
+    "delimiter": "$",
+    "markdown": "The price rose from $5 to $10 in one hour, and then to $25.",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "currency"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 0
+  },
+  {
+    "id": "M134",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "currency-comma",
+    "tex": "预算在 $20,000 与 $30,000 之间。",
+    "delimiter": "$",
+    "markdown": "预算在 $20,000 与 $30,000 之间。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "currency"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 0
+  },
+  {
+    "id": "M135",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "currency-mixed-math",
+    "tex": "花费 $50 元购买了 3 本单价为 $x$ 元的书，则总价满足 $3x = 50$。",
+    "delimiter": "$",
+    "markdown": "花费 $50 元购买了 3 本单价为 $x$ 元的书，则总价满足 $3x = 50$。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "currency",
+      "mixed"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 2
+  },
+  {
+    "id": "M136",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "two-inline",
+    "tex": "行内 $a=1$ 与 $b=2$ 连续出现，另有 $\\alpha + \\beta$。",
+    "delimiter": "$",
+    "markdown": "行内 $a=1$ 与 $b=2$ 连续出现，另有 $\\alpha + \\beta$。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "multi-inline"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 3
+  },
+  {
+    "id": "M137",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "escaped-dollar",
+    "tex": "转义美元符号 \\$100 不是公式，真正的公式是 $x^2$。",
+    "delimiter": "$",
+    "markdown": "转义美元符号 \\$100 不是公式，真正的公式是 $x^2$。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "escape"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 1
+  },
+  {
+    "id": "M138",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "code-inline-protect",
+    "tex": "代码 `$x^2$` 与 ``\\\\frac{1}{2}`` 不应渲染为数学公式。",
+    "delimiter": "$",
+    "markdown": "代码 `$x^2$` 与 ``\\\\frac{1}{2}`` 不应渲染为数学公式。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "code-protect"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 0
+  },
+  {
+    "id": "M139",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "code-fence-protect",
+    "tex": "```python\nprice = \"$5 and $10\"\nformula = \"$E=mc^2$\"\n```",
+    "delimiter": "$",
+    "markdown": "```python\nprice = \"$5 and $10\"\nformula = \"$E=mc^2$\"\n```",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "fence-protect"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 0
+  },
+  {
+    "id": "M140",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "display-in-paragraph",
+    "tex": "前文说明 $$E = mc^{2}$$ 后文继续写普通中文。",
+    "delimiter": "$$",
+    "markdown": "前文说明 $$E = mc^{2}$$ 后文继续写普通中文。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "inline-block"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 1
+  },
+  {
+    "id": "M141",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "unclosed-dollar-line",
+    "tex": "此行有一个未闭合符号 $x+1 后面是普通文字。",
+    "delimiter": "$",
+    "markdown": "此行有一个未闭合符号 $x+1 后面是普通文字。",
+    "isContextSnippet": true,
+    "expected": "skip",
+    "tags": [
+      "unclosed"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 0
+  },
+  {
+    "id": "M142",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "greek-set-logic",
+    "tex": "\\forall \\varepsilon \\in \\mathbb{R}^{+}, \\exists \\delta > 0 : 0 < |x - x_0| < \\delta \\implies |f(x) - L| < \\varepsilon",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\forall \\varepsilon \\in \\mathbb{R}^{+}, \\exists \\delta > 0 : 0 < |x - x_0| < \\delta \\implies |f(x) - L| < \\varepsilon\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "logic",
+      "set",
+      "greek"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M143",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "blackboard",
+    "tex": "\\mathbb{R} \\subset \\mathbb{C}, \\quad \\mathbb{Z}, \\mathbb{Q}, \\mathbb{N}, \\varnothing",
+    "delimiter": "$",
+    "markdown": "$\\mathbb{R} \\subset \\mathbb{C}, \\quad \\mathbb{Z}, \\mathbb{Q}, \\mathbb{N}, \\varnothing$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "fonts"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M144",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "calligraphy-fonts",
+    "tex": "\\mathcal{A}, \\mathscr{B}, \\mathfrak{g}, \\mathbf{v}, \\mathrm{d}, \\mathbb{1}",
+    "delimiter": "$",
+    "markdown": "$\\mathcal{A}, \\mathscr{B}, \\mathfrak{g}, \\mathbf{v}, \\mathrm{d}, \\mathbb{1}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "fonts"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M145",
+    "file": "09-delimiters.md",
+    "category": "四种分隔符、货币区分与代码保护",
+    "name": "arrows",
+    "tex": "A \\xrightarrow{f} B \\xleftarrow{g} C, \\quad \\alpha \\uparrow, \\beta \\Downarrow, \\gamma \\mapsto \\delta",
+    "delimiter": "\\[",
+    "markdown": "\\[\nA \\xrightarrow{f} B \\xleftarrow{g} C, \\quad \\alpha \\uparrow, \\beta \\Downarrow, \\gamma \\mapsto \\delta\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "arrows"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M146",
+    "file": "10-overflow.md",
+    "category": "超宽、超高与复杂矩阵边界",
+    "name": "wide-poly",
+    "tex": "P(x) = a_{12}x^{12} + a_{11}x^{11} + a_{10}x^{10} + a_{9}x^{9} + a_{8}x^{8} + a_{7}x^{7} + a_{6}x^{6} + a_{5}x^{5} + a_{4}x^{4} + a_{3}x^{3} + a_{2}x^{2} + a_{1}x + a_{0}",
+    "delimiter": "$$",
+    "markdown": "$$\nP(x) = a_{12}x^{12} + a_{11}x^{11} + a_{10}x^{10} + a_{9}x^{9} + a_{8}x^{8} + a_{7}x^{7} + a_{6}x^{6} + a_{5}x^{5} + a_{4}x^{4} + a_{3}x^{3} + a_{2}x^{2} + a_{1}x + a_{0}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "overflow-wide"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M147",
+    "file": "10-overflow.md",
+    "category": "超宽、超高与复杂矩阵边界",
+    "name": "wide-equation-chain",
+    "tex": "E_{\\text{total}} = E_{\\text{kinetic, translation}} + E_{\\text{kinetic, rotation}} + E_{\\text{potential, elastic}} + E_{\\text{potential, gravitational}} + E_{\\text{thermal, internal}} + E_{\\text{electromagnetic}}",
+    "delimiter": "\\[",
+    "markdown": "\\[\nE_{\\text{total}} = E_{\\text{kinetic, translation}} + E_{\\text{kinetic, rotation}} + E_{\\text{potential, elastic}} + E_{\\text{potential, gravitational}} + E_{\\text{thermal, internal}} + E_{\\text{electromagnetic}}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "overflow-wide"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M148",
+    "file": "10-overflow.md",
+    "category": "超宽、超高与复杂矩阵边界",
+    "name": "matrix-6x6",
+    "tex": "\\begin{pmatrix} a_{11} & a_{12} & a_{13} & a_{14} & a_{15} & a_{16} \\\\ a_{21} & a_{22} & a_{23} & a_{24} & a_{25} & a_{26} \\\\ a_{31} & a_{32} & a_{33} & a_{34} & a_{35} & a_{36} \\\\ a_{41} & a_{42} & a_{43} & a_{44} & a_{45} & a_{46} \\\\ a_{51} & a_{52} & a_{53} & a_{54} & a_{55} & a_{56} \\\\ a_{61} & a_{62} & a_{63} & a_{64} & a_{65} & a_{66} \\end{pmatrix}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{pmatrix} a_{11} & a_{12} & a_{13} & a_{14} & a_{15} & a_{16} \\\\ a_{21} & a_{22} & a_{23} & a_{24} & a_{25} & a_{26} \\\\ a_{31} & a_{32} & a_{33} & a_{34} & a_{35} & a_{36} \\\\ a_{41} & a_{42} & a_{43} & a_{44} & a_{45} & a_{46} \\\\ a_{51} & a_{52} & a_{53} & a_{54} & a_{55} & a_{56} \\\\ a_{61} & a_{62} & a_{63} & a_{64} & a_{65} & a_{66} \\end{pmatrix}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "overflow-matrix"
+    ],
+    "omml": {
+      "matrix": [
+        6,
+        6
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M149",
+    "file": "10-overflow.md",
+    "category": "超宽、超高与复杂矩阵边界",
+    "name": "tall-fraction",
+    "tex": "\\frac{1}{1 + \\frac{1}{2 + \\frac{1}{3 + \\frac{1}{4 + \\frac{1}{5 + \\frac{1}{x}}}}}}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\frac{1}{1 + \\frac{1}{2 + \\frac{1}{3 + \\frac{1}{4 + \\frac{1}{5 + \\frac{1}{x}}}}}}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "overflow-tall"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M150",
+    "file": "10-overflow.md",
+    "category": "超宽、超高与复杂矩阵边界",
+    "name": "nested-sqrt-5",
+    "tex": "\\sqrt{a_1 + \\sqrt{a_2 + \\sqrt{a_3 + \\sqrt{a_4 + \\sqrt{a_5 + x}}}}}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\sqrt{a_1 + \\sqrt{a_2 + \\sqrt{a_3 + \\sqrt{a_4 + \\sqrt{a_5 + x}}}}}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "overflow-tall"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M151",
+    "file": "10-overflow.md",
+    "category": "超宽、超高与复杂矩阵边界",
+    "name": "huge-table-math",
+    "tex": "\\begin{array}{cccccccccc} c_{1} & c_{2} & c_{3} & c_{4} & c_{5} & c_{6} & c_{7} & c_{8} & c_{9} & c_{10} \\\\ \\hline x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10} \\end{array}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{array}{cccccccccc} c_{1} & c_{2} & c_{3} & c_{4} & c_{5} & c_{6} & c_{7} & c_{8} & c_{9} & c_{10} \\\\ \\hline x_{1} & x_{2} & x_{3} & x_{4} & x_{5} & x_{6} & x_{7} & x_{8} & x_{9} & x_{10} \\end{array}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "overflow-array"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M152",
+    "file": "10-overflow.md",
+    "category": "超宽、超高与复杂矩阵边界",
+    "name": "det-5x5",
+    "tex": "\\det \\begin{pmatrix} 1 & 0 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 1 & 0 \\\\ 0 & 0 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 1 & 0 \\\\ 1 & 0 & 0 & 0 & 1 \\end{pmatrix} = 0",
+    "delimiter": "$$",
+    "markdown": "$$\n\\det \\begin{pmatrix} 1 & 0 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 1 & 0 \\\\ 0 & 0 & 1 & 0 & 0 \\\\ 0 & 1 & 0 & 1 & 0 \\\\ 1 & 0 & 0 & 0 & 1 \\end{pmatrix} = 0\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "overflow-det"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M153",
+    "file": "10-overflow.md",
+    "category": "超宽、超高与复杂矩阵边界",
+    "name": "long-partial",
+    "tex": "\\frac{\\partial^{5} F}{\\partial x_{1}\\,\\partial x_{2}\\,\\partial x_{3}\\,\\partial x_{4}\\,\\partial x_{5}} = \\frac{\\partial^{5} F}{\\partial x_{5}\\,\\partial x_{4}\\,\\partial x_{3}\\,\\partial x_{2}\\,\\partial x_{1}}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\frac{\\partial^{5} F}{\\partial x_{1}\\,\\partial x_{2}\\,\\partial x_{3}\\,\\partial x_{4}\\,\\partial x_{5}} = \\frac{\\partial^{5} F}{\\partial x_{5}\\,\\partial x_{4}\\,\\partial x_{3}\\,\\partial x_{2}\\,\\partial x_{1}}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "overflow-wide"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M154",
+    "file": "10-overflow.md",
+    "category": "超宽、超高与复杂矩阵边界",
+    "name": "big-parens",
+    "tex": "\\left[ \\left( \\frac{\\sum_{i=1}^{\\infty} \\frac{1}{i^{s}}}{\\prod_{p \\text{ prime}} \\left(1 - p^{-s}\\right)^{-1}} \\right) \\right]",
+    "delimiter": "$$",
+    "markdown": "$$\n\\left[ \\left( \\frac{\\sum_{i=1}^{\\infty} \\frac{1}{i^{s}}}{\\prod_{p \\text{ prime}} \\left(1 - p^{-s}\\right)^{-1}} \\right) \\right]\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "overflow"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M155",
+    "file": "10-overflow.md",
+    "category": "超宽、超高与复杂矩阵边界",
+    "name": "pmatrix-pipeline",
+    "tex": "\\mathbf{W} = \\begin{pmatrix} 1 & -1 \\\\ 0 & 1 \\end{pmatrix}, \\quad \\det(\\mathbf{W}) = \\begin{vmatrix} 1 & -1 \\\\ 0 & 1 \\end{vmatrix} = 1",
+    "delimiter": "$",
+    "markdown": "$\\mathbf{W} = \\begin{pmatrix} 1 & -1 \\\\ 0 & 1 \\end{pmatrix}, \\quad \\det(\\mathbf{W}) = \\begin{vmatrix} 1 & -1 \\\\ 0 & 1 \\end{vmatrix} = 1$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "overflow-moderate"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M156",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "unclosed-frac",
+    "tex": "\\frac{a}{",
+    "delimiter": "$$",
+    "markdown": "$$\n\\frac{a}{\n$$",
+    "isContextSnippet": false,
+    "expected": "error",
+    "tags": [
+      "invalid"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M157",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "missing-brace",
+    "tex": "x^{2 + y",
+    "delimiter": "$",
+    "markdown": "$x^{2 + y$",
+    "isContextSnippet": false,
+    "expected": "error",
+    "tags": [
+      "invalid"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M158",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "bad-begin",
+    "tex": "\\begin{nonexistentenv} x = 1 \\end{nonexistentenv}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{nonexistentenv} x = 1 \\end{nonexistentenv}\n$$",
+    "isContextSnippet": false,
+    "expected": "error",
+    "tags": [
+      "invalid"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M159",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "mismatch-begin",
+    "tex": "\\begin{pmatrix} 1 & 2 \\end{bmatrix}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{pmatrix} 1 & 2 \\end{bmatrix}\n$$",
+    "isContextSnippet": false,
+    "expected": "error",
+    "tags": [
+      "invalid"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M160",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "unknown-cmd",
+    "tex": "x + \\thiscommanddoesnotexist{y} = 0",
+    "delimiter": "$",
+    "markdown": "$x + \\thiscommanddoesnotexist{y} = 0$",
+    "isContextSnippet": false,
+    "expected": "error",
+    "tags": [
+      "invalid"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M161",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "bad-align-amp",
+    "tex": "\\begin{aligned} a &= b & c &= d & e &= f & g &= h \\end{aligned}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\begin{aligned} a &= b & c &= d & e &= f & g &= h \\end{aligned}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "env-columns"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M162",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "empty-delim",
+    "tex": "$$ $$",
+    "delimiter": "$$",
+    "markdown": "$$ $$",
+    "isContextSnippet": false,
+    "expected": "skip",
+    "tags": [
+      "empty"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M163",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "bare-bracket-incomplete",
+    "tex": "\\[ x + y = 1",
+    "delimiter": "\\[",
+    "markdown": "\\[ x + y = 1",
+    "isContextSnippet": false,
+    "expected": "skip",
+    "tags": [
+      "unclosed"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M164",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "too-many-frac",
+    "tex": "\\frac{\\frac{\\frac{1}{x}}}{",
+    "delimiter": "$$",
+    "markdown": "$$\n\\frac{\\frac{\\frac{1}{x}}}{\n$$",
+    "isContextSnippet": false,
+    "expected": "error",
+    "tags": [
+      "invalid"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M165",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "html-in-math",
+    "tex": "x <script>alert(1)</script> + 1",
+    "delimiter": "$",
+    "markdown": "$x <script>alert(1)</script> + 1$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "security-xss"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M166",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "js-href-math",
+    "tex": "\\href{javascript:alert(1)}{x}",
+    "delimiter": "$",
+    "markdown": "$\\href{javascript:alert(1)}{x}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "security-js-href"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M167",
+    "file": "11-invalid.md",
+    "category": "错误公式与异常输入反馈",
+    "name": "wrong-frac-args",
+    "tex": "\\frac{a}{b{",
+    "delimiter": "$",
+    "markdown": "$\\frac{a}{b{$",
+    "isContextSnippet": false,
+    "expected": "error",
+    "tags": [
+      "invalid"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M168",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "outer-md-fence",
+    "tex": "```markdown\n# 标题\n\n公式：$E=mc^2$\n```",
+    "delimiter": "$",
+    "markdown": "```markdown\n# 标题\n\n公式：$E=mc^2$\n```",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "ai-outer-fence"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 0
+  },
+  {
+    "id": "M169",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "latex-fence",
+    "tex": "```latex\n\\begin{aligned}\na^2 + b^2 &= c^2 \\\\\n2ab &= 2ab\n\\end{aligned}\n```",
+    "delimiter": "$$",
+    "markdown": "```latex\n\\begin{aligned}\na^2 + b^2 &= c^2 \\\\\n2ab &= 2ab\n\\end{aligned}\n```",
+    "isContextSnippet": true,
+    "expected": "skip",
+    "tags": [
+      "ai-latex-fence"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 0
+  },
+  {
+    "id": "M170",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "bare-aligned",
+    "tex": "\\begin{aligned} y &= mx + b \\\\ b &= y - mx \\end{aligned}",
+    "delimiter": "bare",
+    "markdown": "\\begin{aligned} y &= mx + b \\\\ b &= y - mx \\end{aligned}",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ai-bare-env"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M171",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "bare-pmatrix",
+    "tex": "\\begin{pmatrix}\n1 & 0 \\\\\n0 & 1\n\\end{pmatrix}",
+    "delimiter": "bare",
+    "markdown": "\\begin{pmatrix}\n1 & 0 \\\\\n0 & 1\n\\end{pmatrix}",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ai-bare-env"
+    ],
+    "omml": {
+      "matrix": [
+        2,
+        2
+      ]
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M172",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "bracket-ai",
+    "tex": "\\[\n\\frac{\\partial L}{\\partial w} = -\\frac{1}{N}\\sum_{i=1}^{N} (y_i - \\hat{y}_i)x_i\n\\]",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\frac{\\partial L}{\\partial w} = -\\frac{1}{N}\\sum_{i=1}^{N} (y_i - \\hat{y}_i)x_i\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "ai-bracket"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M173",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "mixed-ai-list",
+    "tex": "- 第一步：计算 $\\sigma(z)$\n- 第二步：求解 $\\begin{cases} x+y=1 \\\\ x-y=0 \\end{cases}$\n  - 子项公式 $a_{i,j}$",
+    "delimiter": "$",
+    "markdown": "- 第一步：计算 $\\sigma(z)$\n- 第二步：求解 $\\begin{cases} x+y=1 \\\\ x-y=0 \\end{cases}$\n  - 子项公式 $a_{i,j}$",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "ai-list-math"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 3
+  },
+  {
+    "id": "M174",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "ai-table-pipes",
+    "tex": "| 名称 | 公式 |\n|---|---|\n| 绝对值 | $\\lvert x \\rvert$ 与 $|x - a|$ |\n| 行列式 | $\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}$ |",
+    "delimiter": "$",
+    "markdown": "| 名称 | 公式 |\n|---|---|\n| 绝对值 | $\\lvert x \\rvert$ 与 $|x - a|$ |\n| 行列式 | $\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}$ |",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "ai-table-pipe"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 3
+  },
+  {
+    "id": "M175",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "ai-blockquote",
+    "tex": "> 定理：对于任意实数 $x$，都有 $e^x > 0$。\n>\n> $$\\int_{0}^{1} x^{2}\\,\\mathrm{d}x = \\frac{1}{3}$$",
+    "delimiter": "$$",
+    "markdown": "> 定理：对于任意实数 $x$，都有 $e^x > 0$。\n>\n> $$\\int_{0}^{1} x^{2}\\,\\mathrm{d}x = \\frac{1}{3}$$",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "ai-blockquote"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 3
+  },
+  {
+    "id": "M176",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "ai-bold-math",
+    "tex": "**核心结论**：当 $\\alpha > 0$ 且 $\\beta \\in (0,1)$ 时，函数 **$f(x)$** 单调递增。",
+    "delimiter": "$",
+    "markdown": "**核心结论**：当 $\\alpha > 0$ 且 $\\beta \\in (0,1)$ 时，函数 **$f(x)$** 单调递增。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "ai-bold"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 3
+  },
+  {
+    "id": "M177",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "ai-escaped-pipes",
+    "tex": "设 $\\|x\\|_2 = \\sqrt{x_1^2+x_2^2}$ 为范数（行内 $\\|y\\|$ 双竖线保持不变）。",
+    "delimiter": "\\(",
+    "markdown": "\\(设 $\\|x\\|_2 = \\sqrt{x_1^2+x_2^2}$ 为范数（行内 $\\|y\\|$ 双竖线保持不变）。\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "norm-double"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 2
+  },
+  {
+    "id": "M178",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "ai-html-entity",
+    "tex": "当 $a < b$ 且 $b > 0$ 时，$\\sqrt{b} > 0$。",
+    "delimiter": "$",
+    "markdown": "当 $a < b$ 且 $b > 0$ 时，$\\sqrt{b} > 0$。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "ai-html-entity"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 3
+  },
+  {
+    "id": "M179",
+    "file": "12-ai-output.md",
+    "category": "AI 常见输出格式兼容",
+    "name": "ai-halfwidth-backslash",
+    "tex": "公式 \\( a + b = c \\) 和 \\[ d = e + f \\] 混排。",
+    "delimiter": "mixed",
+    "markdown": "公式 \\( a + b = c \\) 和 \\[ d = e + f \\] 混排。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "ai-paren-bracket"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 2
+  },
+  {
+    "id": "M180",
+    "file": "13-chemistry.md",
+    "category": "化学方程式与 mhchem 兼容",
+    "name": "chem-water",
+    "tex": "\\ce{2H2 + O2 -> 2H2O}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\ce{2H2 + O2 -> 2H2O}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chemistry",
+      "mhchem"
+    ],
+    "omml": {
+      "word_fallback_expected": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M181",
+    "file": "13-chemistry.md",
+    "category": "化学方程式与 mhchem 兼容",
+    "name": "chem-acid-base",
+    "tex": "\\ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O}",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O}\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chemistry",
+      "mhchem"
+    ],
+    "omml": {
+      "word_fallback_expected": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M182",
+    "file": "13-chemistry.md",
+    "category": "化学方程式与 mhchem 兼容",
+    "name": "chem-equilibrium",
+    "tex": "\\ce{2SO2 + O2 <=> 2SO3}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\ce{2SO2 + O2 <=> 2SO3}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chemistry",
+      "mhchem"
+    ],
+    "omml": {
+      "word_fallback_expected": true
+    },
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M183",
+    "file": "13-chemistry.md",
+    "category": "化学方程式与 mhchem 兼容",
+    "name": "chem-charge",
+    "tex": "\\ce{Na+ + Cl- -> NaCl}",
+    "delimiter": "\\(",
+    "markdown": "\\(\\ce{Na+ + Cl- -> NaCl}\\)",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chemistry",
+      "mhchem"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M184",
+    "file": "13-chemistry.md",
+    "category": "化学方程式与 mhchem 兼容",
+    "name": "chem-phase",
+    "tex": "\\ce{H2O(l) -> H2O(g)}",
+    "delimiter": "$",
+    "markdown": "$\\ce{H2O(l) -> H2O(g)}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chemistry",
+      "mhchem"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M185",
+    "file": "13-chemistry.md",
+    "category": "化学方程式与 mhchem 兼容",
+    "name": "chem-isotope",
+    "tex": "\\ce{^{14}_{6}C -> ^{14}_{7}N + e-}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\ce{^{14}_{6}C -> ^{14}_{7}N + e-}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chemistry",
+      "mhchem"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M186",
+    "file": "13-chemistry.md",
+    "category": "化学方程式与 mhchem 兼容",
+    "name": "chem-precipitate",
+    "tex": "\\ce{Ag+ + Cl- -> AgCl v}",
+    "delimiter": "$",
+    "markdown": "$\\ce{Ag+ + Cl- -> AgCl v}$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chemistry",
+      "mhchem"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M187",
+    "file": "13-chemistry.md",
+    "category": "化学方程式与 mhchem 兼容",
+    "name": "chem-bad-brace",
+    "tex": "\\frac{a}{b",
+    "delimiter": "$",
+    "markdown": "$\\frac{a}{b$",
+    "isContextSnippet": false,
+    "expected": "error",
+    "tags": [
+      "chemistry",
+      "error"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M188",
+    "file": "13-chemistry.md",
+    "category": "化学方程式与 mhchem 兼容",
+    "name": "chem-clean",
+    "tex": "平衡常数 $K_c = \\frac{c(\\mathrm{SO}_3)^{2}}{c(\\mathrm{SO}_2)^{2} c(\\mathrm{O}_2)}$",
+    "delimiter": "$",
+    "markdown": "平衡常数 $K_c = \\frac{c(\\mathrm{SO}_3)^{2}}{c(\\mathrm{SO}_2)^{2} c(\\mathrm{O}_2)}$",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "chem-plain-tex"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 1
+  },
+  {
+    "id": "M189",
+    "file": "13-chemistry.md",
+    "category": "化学方程式与 mhchem 兼容",
+    "name": "chem-carbonate",
+    "tex": "\\ce{CO2 + H2O <=> H2CO3}",
+    "delimiter": "$$",
+    "markdown": "$$\n\\ce{CO2 + H2O <=> H2CO3}\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "chemistry",
+      "mhchem"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M190",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "table-math",
+    "tex": "| 序号 | 表达式 | 数值 |\n|---|---|---|\n| 1 | $\\frac{\\pi}{4}$ | $0.785$ |\n| 2 | $\\sum_{n=1}^{\\infty} \\frac{1}{n^{2}}$ | $\\frac{\\pi^{2}}{6}$ |",
+    "delimiter": "$",
+    "markdown": "| 序号 | 表达式 | 数值 |\n|---|---|---|\n| 1 | $\\frac{\\pi}{4}$ | $0.785$ |\n| 2 | $\\sum_{n=1}^{\\infty} \\frac{1}{n^{2}}$ | $\\frac{\\pi^{2}}{6}$ |",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-table"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M191",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "ordered-list-math",
+    "tex": "1. 已知 $x > 0$\n2. 构造函数 $f(x) = \\ln x - x + 1$\n3. 求导得 $f'(x) = \\frac{1}{x} - 1$\n   1. 当 $0 < x < 1$ 时递增\n   2. 当 $x > 1$ 时递减",
+    "delimiter": "$",
+    "markdown": "1. 已知 $x > 0$\n2. 构造函数 $f(x) = \\ln x - x + 1$\n3. 求导得 $f'(x) = \\frac{1}{x} - 1$\n   1. 当 $0 < x < 1$ 时递增\n   2. 当 $x > 1$ 时递减",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-list"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M192",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "blockquote-math",
+    "tex": "> 柯西不等式：\n> $$\\left(\\sum_{i=1}^{n} a_i b_i\\right)^{2} \\le \\left(\\sum_{i=1}^{n} a_i^{2}\\right)\\left(\\sum_{i=1}^{n} b_i^{2}\\right)$$",
+    "delimiter": "$$",
+    "markdown": "> 柯西不等式：\n> $$\\left(\\sum_{i=1}^{n} a_i b_i\\right)^{2} \\le \\left(\\sum_{i=1}^{n} a_i^{2}\\right)\\left(\\sum_{i=1}^{n} b_i^{2}\\right)$$",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-bq"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M193",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "footnote-math",
+    "tex": "正态分布的密度函数与标准差有关[^normal]，方差为 $\\sigma^{2}$。\n\n[^normal]: 标准差公式为 $\\sigma = \\sqrt{\\mathrm{Var}(X)}$。",
+    "delimiter": "$",
+    "markdown": "正态分布的密度函数与标准差有关[^normal]，方差为 $\\sigma^{2}$。\n\n[^normal]: 标准差公式为 $\\sigma = \\sqrt{\\mathrm{Var}(X)}$。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-footnote"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M194",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "heading-math",
+    "tex": "## 第 3 章 极限 $\\lim_{x \\to \\infty} \\frac{1}{x}$ 的性质",
+    "delimiter": "$",
+    "markdown": "## 第 3 章 极限 $\\lim_{x \\to \\infty} \\frac{1}{x}$ 的性质",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-heading"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M195",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "link-math",
+    "tex": "参考欧拉公式 $e^{i\\pi}+1=0$，详见 [Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_identity)。",
+    "delimiter": "$",
+    "markdown": "参考欧拉公式 $e^{i\\pi}+1=0$，详见 [Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_identity)。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-link"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M196",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "tasklist-math",
+    "tex": "- [x] 证明勾股定理 $a^{2}+b^{2}=c^{2}$\n- [ ] 复习泰勒展开 $f(x)=\\sum\\frac{f^{(n)}(a)}{n!}(x-a)^n$",
+    "delimiter": "$",
+    "markdown": "- [x] 证明勾股定理 $a^{2}+b^{2}=c^{2}$\n- [ ] 复习泰勒展开 $f(x)=\\sum\\frac{f^{(n)}(a)}{n!}(x-a)^n$",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-task"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M197",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "callout-math",
+    "tex": ":::warning 注意\n分母不能为零：$\\frac{1}{x - 1}$ 要求 $x \\neq 1$。\n:::",
+    "delimiter": "$",
+    "markdown": ":::warning 注意\n分母不能为零：$\\frac{1}{x - 1}$ 要求 $x \\neq 1$。\n:::",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-callout"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M198",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "code-adjacent",
+    "tex": "设 `$y = x^2$` 是字符串，而真正的导数为 $y' = 2x$。",
+    "delimiter": "$",
+    "markdown": "设 `$y = x^2$` 是字符串，而真正的导数为 $y' = 2x$。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-code"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M199",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "hr-pagebreak",
+    "tex": "第一段包含公式 $\\Gamma(n) = (n-1)!$。\n\n<!-- pagebreak -->\n\n分页后第二段 $\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^{s}}$。",
+    "delimiter": "$",
+    "markdown": "第一段包含公式 $\\Gamma(n) = (n-1)!$。\n\n<!-- pagebreak -->\n\n分页后第二段 $\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^{s}}$。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-pagebreak"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M200",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "nested-blockquote-list",
+    "tex": "> 1. 条件一：$x \\ge 0$\n> 2. 条件二：$\\forall y > 0,\\; x+y > 0$\n>    - 推论：$x^{2} + y^{2} \\ge 2xy$",
+    "delimiter": "$",
+    "markdown": "> 1. 条件一：$x \\ge 0$\n> 2. 条件二：$\\forall y > 0,\\; x+y > 0$\n>    - 推论：$x^{2} + y^{2} \\ge 2xy$",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-nested"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M201",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "html-escape",
+    "tex": "公式 $0 < a < b < c$ 以及不等式 $x \\neq y \\implies x - y \\neq 0$。",
+    "delimiter": "$",
+    "markdown": "公式 $0 < a < b < c$ 以及不等式 $x \\neq y \\implies x - y \\neq 0$。",
+    "isContextSnippet": true,
+    "expected": "ok",
+    "tags": [
+      "mixed-ineq"
+    ],
+    "omml": {},
+    "expectedFormulaCount": 2
+  },
+  {
+    "id": "M202",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "greek-full",
+    "tex": "\\alpha\\beta\\gamma\\delta\\epsilon\\varepsilon\\zeta\\eta\\theta\\vartheta\\iota\\kappa\\lambda\\mu\\nu\\xi\\pi\\varpi\\rho\\varrho\\sigma\\varsigma\\tau\\upsilon\\phi\\varphi\\chi\\psi\\omega\\Gamma\\Delta\\Theta\\Lambda\\Xi\\Pi\\Sigma\\Upsilon\\Phi\\Psi\\Omega",
+    "delimiter": "\\[",
+    "markdown": "\\[\n\\alpha\\beta\\gamma\\delta\\epsilon\\varepsilon\\zeta\\eta\\theta\\vartheta\\iota\\kappa\\lambda\\mu\\nu\\xi\\pi\\varpi\\rho\\varrho\\sigma\\varsigma\\tau\\upsilon\\phi\\varphi\\chi\\psi\\omega\\Gamma\\Delta\\Theta\\Lambda\\Xi\\Pi\\Sigma\\Upsilon\\Phi\\Psi\\Omega\n\\]",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "greek-full"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M203",
+    "file": "14-markdown-mixed.md",
+    "category": "数学公式与 Markdown 元素混排",
+    "name": "logical-full",
+    "tex": "\\forall \\exists \\nexists \\in \\notin \\ni \\subset \\subseteq \\supset \\supseteq \\cup \\cap \\setminus \\wedge \\vee \\neg \\Rightarrow \\Leftrightarrow \\iff \\therefore \\because",
+    "delimiter": "$$",
+    "markdown": "$$\n\\forall \\exists \\nexists \\in \\notin \\ni \\subset \\subseteq \\supset \\supseteq \\cup \\cap \\setminus \\wedge \\vee \\neg \\Rightarrow \\Leftrightarrow \\iff \\therefore \\because\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "logic-full"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M204",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-01",
+    "tex": "f_{1}(x) = \\sum_{k=1}^{13} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{2} t^{2}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{1}(x) = \\sum_{k=1}^{13} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{2} t^{2}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M205",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-02",
+    "tex": "f_{2}(x) = \\sum_{k=1}^{16} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{3} t^{3}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{2}(x) = \\sum_{k=1}^{16} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{3} t^{3}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M206",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-03",
+    "tex": "f_{3}(x) = \\sum_{k=1}^{19} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{4} t^{4}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{3}(x) = \\sum_{k=1}^{19} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{4} t^{4}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M207",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-04",
+    "tex": "f_{4}(x) = \\sum_{k=1}^{22} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{5} t^{5}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{4}(x) = \\sum_{k=1}^{22} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{5} t^{5}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M208",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-05",
+    "tex": "f_{5}(x) = \\sum_{k=1}^{25} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{6} t^{1}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{5}(x) = \\sum_{k=1}^{25} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{6} t^{1}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M209",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-06",
+    "tex": "f_{6}(x) = \\sum_{k=1}^{28} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{7} t^{2}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{6}(x) = \\sum_{k=1}^{28} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{7} t^{2}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M210",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-07",
+    "tex": "f_{7}(x) = \\sum_{k=1}^{31} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{8} t^{3}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{7}(x) = \\sum_{k=1}^{31} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{8} t^{3}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M211",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-08",
+    "tex": "f_{8}(x) = \\sum_{k=1}^{34} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{9} t^{4}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{8}(x) = \\sum_{k=1}^{34} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{9} t^{4}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M212",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-09",
+    "tex": "f_{9}(x) = \\sum_{k=1}^{37} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{10} t^{5}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{9}(x) = \\sum_{k=1}^{37} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{10} t^{5}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M213",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-10",
+    "tex": "f_{10}(x) = \\sum_{k=1}^{40} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{11} t^{1}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{10}(x) = \\sum_{k=1}^{40} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{11} t^{1}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M214",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-11",
+    "tex": "f_{11}(x) = \\sum_{k=1}^{43} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{12} t^{2}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{11}(x) = \\sum_{k=1}^{43} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{12} t^{2}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  },
+  {
+    "id": "M215",
+    "file": "15-stress.md",
+    "category": "长文档多公式压力与一致性格式检查",
+    "name": "stress-12",
+    "tex": "f_{12}(x) = \\sum_{k=1}^{46} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{13} t^{3}\\,\\mathrm{d}t",
+    "delimiter": "$$",
+    "markdown": "$$\nf_{12}(x) = \\sum_{k=1}^{46} \\frac{(-1)^{k}}{k!} x^{k} + \\int_0^{13} t^{3}\\,\\mathrm{d}t\n$$",
+    "isContextSnippet": false,
+    "expected": "ok",
+    "tags": [
+      "stress"
+    ],
+    "omml": {},
+    "expectedFormulaCount": null
+  }
+]
