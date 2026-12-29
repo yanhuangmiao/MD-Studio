@@ -49,6 +49,16 @@ def get_preview_frame(page):
     return el.content_frame()
 
 
+def close_export_dialog(page) -> None:
+    if page.locator("[data-testid='export-filename-input']").count() == 0:
+        return
+    try:
+        page.get_by_role("button", name="关闭", exact=True).last.click(timeout=3000)
+    except Exception:
+        page.keyboard.press("Escape")
+    page.wait_for_timeout(400)
+
+
 def safe_print(value: str) -> None:
     try:
         print(value, flush=True)
@@ -229,6 +239,8 @@ def main() -> int:
             c["docx_has_media_images"] = any(n.startswith("word/media/") for n in dz.namelist())
             c["docx_mhchem_has_no_raw_ce_text"] = "\\ce{" not in xml
 
+        close_export_dialog(page)
+
         # 7. Open exported HTML offline with strict network block, test theme/search/viewer/print
         ep = ctx.new_page()
         ep.goto(exported_html_path.as_uri(), wait_until="load")
@@ -268,7 +280,7 @@ def main() -> int:
             c["pdf_print_srcdoc_no_editor_ui"] = "cm-editor" not in srcdoc and "实时排版预览" not in srcdoc
         else:
             c["pdf_print_srcdoc_generated"] = False
-        page.keyboard.press("Escape")
+        close_export_dialog(page)
 
         # 9. Draft persistence on reload via localStorage
         page.reload(wait_until="load")

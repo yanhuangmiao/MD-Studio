@@ -278,7 +278,11 @@ export async function convertMarkdownToDocxOffline(
   const bodyFontName = primaryFont(settings.bodyFont, '宋体');
   const headFontName = primaryFont(settings.headingFont, '微软雅黑');
   const textColorHex = safeHex(settings.textColor);
-  const maxWidthPx = Math.max(320, Math.round((settings.maxWidth || 820) * 0.85));
+  const paperWmm = settings.pageSize === 'A3' ? 297 : settings.pageSize === 'Letter' ? 215.9 : settings.pageSize === 'custom' ? settings.customWidth : 210;
+  const paperHmm = settings.pageSize === 'A3' ? 420 : settings.pageSize === 'Letter' ? 279.4 : settings.pageSize === 'custom' ? settings.customHeight : 297;
+  const effWmm = settings.orientation === 'landscape' ? Math.max(paperWmm, paperHmm) : Math.min(paperWmm, paperHmm);
+  const pageContentWidthPx = Math.max(200, Math.round(((effWmm - settings.marginLeft - settings.marginRight) / 25.4) * 96));
+  const maxWidthPx = Math.max(180, Math.min(Math.round((settings.maxWidth || 820) * 0.85), pageContentWidthPx));
 
   if (!allowRemote) {
     let blockedRemote = 0;
@@ -298,11 +302,6 @@ export async function convertMarkdownToDocxOffline(
   let failedMathCount = 0;
   const ommlCache = new Map<string, { ok: boolean; xml?: string; innerXml?: string; error?: string; note?: string }>();
   const mathPngCache = new Map<string, Promise<MathPngResult | null>>();
-  const paperWmm = settings.pageSize === 'A3' ? 297 : settings.pageSize === 'Letter' ? 215.9 : settings.pageSize === 'custom' ? settings.customWidth : 210;
-  const paperHmm = settings.pageSize === 'A3' ? 420 : settings.pageSize === 'Letter' ? 279.4 : settings.pageSize === 'custom' ? settings.customHeight : 297;
-  const effWmm = settings.orientation === 'landscape' ? Math.max(paperWmm, paperHmm) : Math.min(paperWmm, paperHmm);
-  const pageContentWidthPx = Math.max(280, Math.round(((effWmm - settings.marginLeft - settings.marginRight) / 25.4) * 96));
-
   const getMathPng = (tex: string, displayMode: boolean) => {
     const key = `${displayMode ? 'D' : 'I'}:${tex}`;
     if (!mathPngCache.has(key)) mathPngCache.set(key, renderMathFormulaToPng(tex, displayMode));
@@ -598,7 +597,12 @@ export async function convertMarkdownToDocxOffline(
             const b64 = btoa(unescape(encodeURIComponent(svg)));
             const png = await rasterizeImageToPng(`data:image/svg+xml;base64,${b64}`, 1400);
             if (png) {
-              children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ data: png.bytes, transformation: { width: Math.min(maxWidthPx, 600), height: Math.min(360, Math.round(Math.min(maxWidthPx, 600) * 0.58)) }, type: 'png' })] }));
+              const vbMatch = svg.match(/viewBox="([\d.\-\s]+)"/);
+              const vbParts = vbMatch ? vbMatch[1].trim().split(/\s+/).map(Number) : [];
+              const vbW = vbParts.length === 4 && vbParts[2] > 0 ? vbParts[2] : 800;
+              const vbH = vbParts.length === 4 && vbParts[3] > 0 ? vbParts[3] : 480;
+              const fitScale = Math.min(1, maxWidthPx / vbW, (maxWidthPx * 1.5) / vbH);
+              children.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ data: png.bytes, transformation: { width: Math.max(24, Math.round(vbW * fitScale)), height: Math.max(20, Math.round(vbH * fitScale)) }, type: 'png' })] }));
               inserted = true;
             }
           }

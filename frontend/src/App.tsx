@@ -4,7 +4,7 @@ import {
   PanelLeft, PanelRight, Columns2, Maximize2, Minimize2, Undo2, Redo2, Search,
   Bold, Italic, Heading1, Code2, Link2, List, Table, Quote, Copy, Clipboard,
   Trash2, History, ChevronDown, BookOpen, Check, AlertTriangle, X, PenLine, Eye, Sparkles,
-  SlidersHorizontal, ShieldCheck, Save, Upload,
+  SlidersHorizontal, ShieldCheck, Save, Upload, MoreHorizontal,
 } from 'lucide-react';
 import MarkdownEditor, { EditorHandle } from './components/MarkdownEditor';
 import TemplateThumb from './components/TemplateThumb';
@@ -15,9 +15,13 @@ import SmartFormatModal from './components/SmartFormatModal';
 import ExportModal from './components/ExportModal';
 import BatchPanel, { BatchFileItem } from './components/BatchPanel';
 import MathInspectorModal from './components/MathInspectorModal';
+import { useDialogA11y } from './components/useDialogA11y';
 import { getThirdPartyNoticeGroups, MD_STUDIO_AUTHOR, MD_STUDIO_VERSION_LABEL, PROJECT_LICENSE_NAME } from './lib/notices';
 import { TEMPLATES, getTemplate } from './lib/templates';
 import { ExportFormat, SavedTemplate, StyleSettings, DEFAULT_SETTINGS } from './lib/types';
+import {
+  ExportPurpose, MobilePdfPreset, DEFAULT_MOBILE_FONT_SIZE, isExportPurpose, isMobilePdfPreset, clampMobileFontSize,
+} from './lib/mobileReading';
 import { SmartFormatResult, smartFormat, unwrapOuterFence } from './lib/smartFormat';
 import { checkHealth } from './lib/api';
 import { importFilesInBrowser } from './lib/browserFiles';
@@ -60,6 +64,12 @@ export default function App() {
   const [settings, setSettings] = useState<StyleSettings>({ ...DEFAULT_SETTINGS, ...(prefs.settings || {}) });
   const [customTemplates, setCustomTemplates] = useState<SavedTemplate[]>(loadCustomTemplates);
   const [uiTheme, setUiTheme] = useState<'light' | 'dark'>(prefs.uiTheme || 'light');
+  const initialPurpose: ExportPurpose = isExportPurpose(prefs.exportPurpose)
+    ? prefs.exportPurpose
+    : (detectRuntimeMode() === 'android' ? 'mobile' : 'formal');
+  const [exportPurpose, setExportPurpose] = useState<ExportPurpose>(initialPurpose);
+  const [mobilePdfPreset, setMobilePdfPreset] = useState<MobilePdfPreset>(isMobilePdfPreset(prefs.mobilePdfPreset) ? prefs.mobilePdfPreset : 'phone-105');
+  const [mobileFontSize, setMobileFontSize] = useState<number>(clampMobileFontSize(prefs.mobileFontSize || DEFAULT_MOBILE_FONT_SIZE));
 
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [leftOpen, setLeftOpen] = useState(true);
@@ -82,6 +92,7 @@ export default function App() {
   const [batchPresetItems, setBatchPresetItems] = useState<BatchFileItem[] | undefined>(undefined);
   const [batchInitialFormats, setBatchInitialFormats] = useState<ExportFormat[] | undefined>(undefined);
   const [showTemplateMenu, setShowTemplateMenu] = useState(false);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [showSampleMenu, setShowSampleMenu] = useState(false);
   const [historyList, setHistoryList] = useState<HistoryEntry[]>(getHistory);
@@ -90,13 +101,16 @@ export default function App() {
   const [previewZoomSelect, setPreviewZoomSelect] = useState<string>('fit');
   const [fitNonce, setFitNonce] = useState(0);
   const templateMenuRef = useRef<HTMLDivElement>(null);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
   const [showMathInspector, setShowMathInspector] = useState(false);
   const [showAboutModal, setShowAboutModal] = useState(false);
+  const aboutDialogRef = useDialogA11y(() => setShowAboutModal(false), showAboutModal);
   const noticeGroups = useMemo(() => getThirdPartyNoticeGroups(), []);
   const [mobileTab, setMobileTab] = useState<'edit' | 'preview' | 'settings'>('edit');
   const [lastDir, setLastDir] = useState<string>('');
   const [projectRestored, setProjectRestored] = useState(runtimeMode !== 'desktop-webview');
-  const [isMobileLayout, setIsMobileLayout] = useState(() => typeof window !== 'undefined' && window.innerWidth < 1024);
+  const [isNarrowViewport, setIsNarrowViewport] = useState(() => typeof window !== 'undefined' && window.innerWidth < 1024);
+  const isMobileLayout = runtimeMode !== 'desktop-webview' && isNarrowViewport;
 
   const [images, setImages] = useState<Record<string, string>>({});
   const [filesToken, setFilesToken] = useState<string | null>(null);
@@ -119,9 +133,9 @@ export default function App() {
   useEffect(() => {
     if (!isOffline && runtimeMode === 'desktop-webview' && !projectRestored) return;
     document.documentElement.classList.toggle('dark-ui', uiTheme === 'dark');
-    const ok = savePrefs({ templateId, settings, uiTheme });
+    const ok = savePrefs({ templateId, settings, uiTheme, exportPurpose, mobilePdfPreset, mobileFontSize });
     if (!ok) setSaveState('浏览器禁止本地持久化，请手动导出 .md 或备份 JSON');
-  }, [uiTheme, templateId, settings, isOffline, runtimeMode, projectRestored]);
+  }, [uiTheme, templateId, settings, isOffline, runtimeMode, projectRestored, exportPurpose, mobilePdfPreset, mobileFontSize]);
 
   useEffect(() => {
     if (!isOffline && runtimeMode === 'desktop-webview' && !projectRestored) return;
@@ -132,13 +146,13 @@ export default function App() {
       if (String(runtimeMode) === 'desktop-webview' || String(runtimeMode) === 'android') {
         if (persistTimerRef.current) window.clearTimeout(persistTimerRef.current);
         persistTimerRef.current = window.setTimeout(async () => {
-          const okD = await persistDesktopState({ draft: markdown, prefs: { templateId, settings, uiTheme }, lastDir });
+          const okD = await persistDesktopState({ draft: markdown, prefs: { templateId, settings, uiTheme, exportPurpose, mobilePdfPreset, mobileFontSize }, lastDir });
           if (!okD) setSaveState('草稿已存浏览器，桌面文件同步失败');
         }, 500);
       }
     }, 700);
     return () => clearTimeout(timer);
-  }, [markdown, isOffline, runtimeMode, projectRestored, templateId, settings, uiTheme, lastDir]);
+  }, [markdown, isOffline, runtimeMode, projectRestored, templateId, settings, uiTheme, lastDir, exportPurpose, mobilePdfPreset, mobileFontSize]);
 
   // Android native bridge integration: file picker results, shared intents, native print, back button.
   useEffect(() => {
@@ -182,6 +196,7 @@ export default function App() {
       setProjectRestored(false);
       loadDesktopPersistedState().then((saved) => {
         if (saved?.draft) setMarkdown(saved.draft);
+        if (isExportPurpose(saved?.prefs?.exportPurpose)) setExportPurpose(saved.prefs.exportPurpose);
         setProjectRestored(true);
       }).catch(() => setProjectRestored(true));
     };
@@ -197,7 +212,7 @@ export default function App() {
 
   // Restore desktop persisted state from Python JSON storage (survives port/origin changes and WebView cache clears)
   useEffect(() => {
-    const onResize = () => setIsMobileLayout(window.innerWidth < 1024);
+    const onResize = () => setIsNarrowViewport(window.innerWidth < 1024);
     window.addEventListener('resize', onResize);
     let cancelled = false;
     (async () => {
@@ -218,6 +233,9 @@ export default function App() {
               setSettings({ ...DEFAULT_SETTINGS, ...saved.prefs.settings });
               if (saved.prefs.templateId) setTemplateId(saved.prefs.templateId);
               if (saved.prefs.uiTheme) setUiTheme(saved.prefs.uiTheme);
+              if (isExportPurpose(saved.prefs.exportPurpose)) setExportPurpose(saved.prefs.exportPurpose);
+              if (isMobilePdfPreset(saved.prefs.mobilePdfPreset)) setMobilePdfPreset(saved.prefs.mobilePdfPreset);
+              if (saved.prefs.mobileFontSize) setMobileFontSize(clampMobileFontSize(saved.prefs.mobileFontSize));
             }
             if (saved.lastDir) setLastDir(saved.lastDir);
           }
@@ -283,25 +301,27 @@ export default function App() {
       const mod = e.ctrlKey || e.metaKey;
       if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); quickDownloadMarkdown(); }
       if (mod && e.key.toLowerCase() === 'e') { e.preventDefault(); setExportInitialFormat('pdf'); setShowExport(true); }
-      if (e.key === 'Escape') { setShowTemplateMenu(false); setShowSampleMenu(false); setShowHistory(false); }
+      if (e.key === 'Escape') { setShowTemplateMenu(false); setShowMoreMenu(false); setShowSampleMenu(false); setShowHistory(false); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [quickDownloadMarkdown]);
 
   useEffect(() => {
-    if (!showTemplateMenu && !showSampleMenu && !showHistory) return;
+    if (!showTemplateMenu && !showMoreMenu && !showSampleMenu && !showHistory) return;
     const onDown = (e: PointerEvent) => {
       const t = e.target as HTMLElement | null;
       if (templateMenuRef.current && templateMenuRef.current.contains(t)) return;
+      if (moreMenuRef.current && moreMenuRef.current.contains(t)) return;
       if (t?.closest('[data-menu-dropdown]')) return;
       setShowTemplateMenu(false);
+      setShowMoreMenu(false);
       setShowSampleMenu(false);
       setShowHistory(false);
     };
     window.addEventListener('pointerdown', onDown, true);
     return () => window.removeEventListener('pointerdown', onDown, true);
-  }, [showTemplateMenu, showSampleMenu, showHistory]);
+  }, [showTemplateMenu, showMoreMenu, showSampleMenu, showHistory]);
 
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
@@ -469,6 +489,52 @@ export default function App() {
     setExportInitialFormat(defaultFmt);
     setShowExport(true);
   };
+  const openFilePicker = () => {
+    const bridge = (window as any).MDStudioAndroidBridge;
+    if (runtimeMode === 'android' && bridge?.pickFile) bridge.pickFile();
+    else fileInputRef.current?.click();
+  };
+  const templateMenuDropdown = showTemplateMenu ? (
+    <div
+      data-testid="top-template-dropdown"
+      data-menu-dropdown="template"
+      className={`absolute top-[calc(100%+6px)] z-[1200] max-h-[min(76dvh,660px)] w-[min(420px,calc(100vw-16px))] overflow-y-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--panel-bg)] p-3 shadow-2xl ${isMobileLayout ? 'right-2' : 'left-0'}`}
+    >
+      <div className="mb-2 flex items-center justify-between px-1 text-xs font-semibold text-[var(--text-primary)]">
+        <span>选择排版模板</span>
+        <span className="font-normal text-[10px] text-[var(--text-muted)]">共 {TEMPLATES.length} 套内置模板</span>
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        {TEMPLATES.map((t) => (
+          <button
+            key={t.id}
+            data-template-id={t.id}
+            onClick={() => selectTemplate(t.id)}
+            className={'group relative flex flex-col overflow-hidden rounded-lg border text-left transition-all ' + (templateId === t.id ? 'border-blue-500 ring-2 ring-blue-500/20 bg-blue-50/40 dark:bg-blue-950/30' : 'border-[var(--border-subtle)] hover:border-blue-300')}
+          >
+            <div className="relative h-14 w-full overflow-hidden"><TemplateThumb templateId={t.id} compact /></div>
+            <div className="flex items-center justify-between px-2 py-1.5">
+              <span className="truncate text-xs font-medium">{t.name}</span>
+              {templateId === t.id && <Check size={13} className="shrink-0 text-blue-600" />}
+            </div>
+          </button>
+        ))}
+      </div>
+      {customTemplates.length > 0 && (
+        <div className="mt-3 border-t border-[var(--border-subtle)] pt-2">
+          <div className="mb-1.5 px-1 text-[11px] font-semibold text-[var(--text-muted)]">个人模板</div>
+          <div className="space-y-1">
+            {customTemplates.map((ct) => (
+              <button key={ct.id} onClick={() => { selectTemplate(ct.basedOn, ct.settings); }} className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs hover:bg-[var(--hover-bg)]">
+                <span>{ct.name}</span>
+                {settings.bodySize === ct.settings.bodySize && settings.maxWidth === ct.settings.maxWidth ? <Check size={12} className="text-blue-600" /> : null}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  ) : null;
 
   return (
     <div
@@ -487,6 +553,56 @@ export default function App() {
         </div>
       )}
 
+      {isMobileLayout ? (
+        <header className="relative z-[1100] flex shrink-0 items-center gap-1 border-b border-[var(--border-subtle)] px-2 py-1.5" style={{ background: 'var(--toolbar-bg)', backdropFilter: 'blur(10px)' }}>
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-[11px] font-black tracking-tighter text-white shadow-sm dark:bg-blue-600">M<span className="text-blue-400 dark:text-white">↓</span></div>
+          <span className="min-w-0 flex-1 truncate px-1 text-[13px] font-semibold" title={fileName}>{fileName}</span>
+          <div className="shrink-0" ref={templateMenuRef}>
+            <button
+              onClick={() => setShowTemplateMenu((v) => !v)}
+              data-testid="top-template-menu-btn"
+              aria-haspopup="true"
+              aria-expanded={showTemplateMenu}
+              aria-label={`选择排版模板（当前：${currentTemplateName}）`}
+              title={`选择排版模板（当前：${currentTemplateName}）`}
+              className={'icon-btn ' + (showTemplateMenu ? 'text-blue-600' : '')}
+            >
+              <LayoutTemplate size={18} />
+            </button>
+            {templateMenuDropdown}
+          </div>
+          <div className="relative shrink-0" ref={moreMenuRef}>
+            <button
+              onClick={() => setShowMoreMenu((v) => !v)}
+              data-testid="mobile-more-btn"
+              aria-haspopup="true"
+              aria-expanded={showMoreMenu}
+              aria-label="更多操作"
+              title="更多操作"
+              className={'icon-btn ' + (showMoreMenu ? 'text-blue-600' : '')}
+            >
+              <MoreHorizontal size={19} />
+            </button>
+            {showMoreMenu && (
+              <div data-testid="mobile-more-menu" data-menu-dropdown="more" className="absolute right-0 top-[calc(100%+6px)] z-[1200] max-h-[min(72dvh,520px)] w-60 overflow-y-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--panel-bg)] p-1.5 shadow-2xl">
+                <button className="mobile-menu-item" onClick={() => { setShowMoreMenu(false); openFilePicker(); }}><FolderOpen size={16} />打开文件</button>
+                <button className="mobile-menu-item" onClick={() => { setShowMoreMenu(false); handlePasteClipboard(); }}><Clipboard size={16} />粘贴剪贴板</button>
+                <button className="mobile-menu-item font-semibold text-blue-600 dark:text-blue-400" onClick={() => { setShowMoreMenu(false); runSmartFormat(); }}><Wand2 size={16} />智能排版</button>
+                <div className="my-1 h-px bg-[var(--border-subtle)]" />
+                <button className="mobile-menu-item" onClick={() => { setShowMoreMenu(false); handleNew(); }}><FilePlus2 size={16} />新建文档</button>
+                <button className="mobile-menu-item" onClick={() => { setShowMoreMenu(false); exportProjectBackup(); }}><Save size={16} />导出项目备份</button>
+                <button className="mobile-menu-item" onClick={() => { setShowMoreMenu(false); backupInputRef.current?.click(); }}><Upload size={16} />导入项目备份</button>
+                <button className="mobile-menu-item" onClick={() => { setShowMoreMenu(false); setBatchPresetItems(undefined); setBatchInitialFormats(undefined); setShowBatch(true); }}><Layers size={16} />批量转换</button>
+                <div className="my-1 h-px bg-[var(--border-subtle)]" />
+                <button className="mobile-menu-item" onClick={() => { setShowMoreMenu(false); setUiTheme((t) => (t === 'light' ? 'dark' : 'light')); }}>{uiTheme === 'light' ? <Moon size={16} /> : <Sun size={16} />}{uiTheme === 'light' ? '切换到深色主题' : '切换到浅色主题'}</button>
+                <button className="mobile-menu-item" onClick={() => { setShowMoreMenu(false); toggleFullscreen(); }}>{isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}{isFullscreen ? '退出全屏' : '全屏显示'}</button>
+                <button className="mobile-menu-item" onClick={() => { setShowMoreMenu(false); setShowMathInspector(true); }}><ShieldCheck size={16} />公式检查</button>
+                <button className="mobile-menu-item" onClick={() => { setShowMoreMenu(false); setShowAboutModal(true); }}><Sparkles size={16} />关于与开源许可</button>
+              </div>
+            )}
+          </div>
+        </header>
+      ) : (
       <header className="relative z-[1100] flex shrink-0 flex-wrap items-center gap-1.5 border-b border-[var(--border-subtle)] px-3 py-2" style={{ background: 'var(--toolbar-bg)', backdropFilter: 'blur(10px)' }}>
         <div className="mr-2 flex items-center gap-2 pr-1">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-black tracking-tighter text-white shadow-sm dark:bg-blue-600">M<span className="text-blue-400 dark:text-white">↓</span></div>
@@ -496,17 +612,8 @@ export default function App() {
           </div>
         </div>
 
-        {isMobileLayout && (
-          <span className="max-w-[110px] truncate text-xs font-semibold sm:max-w-[180px]" title={fileName}>{fileName}</span>
-        )}
         <button onClick={handleNew} title="新建空白文档" className="btn-top hidden sm:inline-flex"><FilePlus2 size={15} /><span className="hidden sm:inline">新建</span></button>
-        <button onClick={() => {
-              const bridge = (window as any).MDStudioAndroidBridge;
-              if (runtimeMode === 'android' && bridge?.pickFile) bridge.pickFile();
-              else fileInputRef.current?.click();
-            }} title="打开文件（可多选或 ZIP）" className="btn-top"><FolderOpen size={15} /><span className="hidden sm:inline">打开文件</span></button>
-        <input ref={fileInputRef} type="file" multiple accept=".md,.markdown,.txt,.zip,image/*" className="hidden" onChange={(e) => { if (e.target.files) handleIncomingFiles(Array.from(e.target.files)); e.target.value = ''; }} />
-        <input ref={backupInputRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => { if (e.target.files?.[0]) importProjectBackup(e.target.files[0]); e.target.value = ''; }} />
+        <button onClick={openFilePicker} title="打开文件（可多选或 ZIP）" className="btn-top"><FolderOpen size={15} /><span className="hidden sm:inline">打开文件</span></button>
         <div className="relative hidden md:block">
           <button onClick={exportProjectBackup} title="导出项目 JSON 备份（含正文、模板设置和图片）" className="btn-top"><Save size={14} /><span className="hidden xl:inline">备份</span></button>
           <button onClick={() => backupInputRef.current?.click()} title="导入项目 JSON 备份" className="btn-top ml-0.5 px-2"><Upload size={14} /></button>
@@ -533,47 +640,7 @@ export default function App() {
           >
             <LayoutTemplate size={15} /> <span className="hidden md:inline">{currentTemplateName}</span><span className="md:hidden">模板</span> <ChevronDown size={12} className={showTemplateMenu ? 'rotate-180 transition-transform' : 'transition-transform'} />
           </button>
-          {showTemplateMenu && (
-            <div
-              data-testid="top-template-dropdown"
-              data-menu-dropdown="template"
-              className="absolute left-0 top-[calc(100%+6px)] z-[1200] max-h-[min(76dvh,660px)] w-[min(420px,92vw)] overflow-y-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--panel-bg)] p-3 shadow-2xl"
-            >
-              <div className="mb-2 flex items-center justify-between px-1 text-xs font-semibold text-[var(--text-primary)]">
-                <span>选择排版模板</span>
-                <span className="font-normal text-[10px] text-[var(--text-muted)]">共 {TEMPLATES.length} 套内置模板</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {TEMPLATES.map((t) => (
-                  <button
-                    key={t.id}
-                    data-template-id={t.id}
-                    onClick={() => selectTemplate(t.id)}
-                    className={'group relative flex flex-col overflow-hidden rounded-lg border text-left transition-all ' + (templateId === t.id ? 'border-blue-500 ring-2 ring-blue-500/20 bg-blue-50/40 dark:bg-blue-950/30' : 'border-[var(--border-subtle)] hover:border-blue-300')}
-                  >
-                    <div className="relative h-14 w-full overflow-hidden"><TemplateThumb templateId={t.id} compact /></div>
-                    <div className="flex items-center justify-between px-2 py-1.5">
-                      <span className="truncate text-xs font-medium">{t.name}</span>
-                      {templateId === t.id && <Check size={13} className="shrink-0 text-blue-600" />}
-                    </div>
-                  </button>
-                ))}
-              </div>
-              {customTemplates.length > 0 && (
-                <div className="mt-3 border-t border-[var(--border-subtle)] pt-2">
-                  <div className="mb-1.5 px-1 text-[11px] font-semibold text-[var(--text-muted)]">个人模板</div>
-                  <div className="space-y-1">
-                    {customTemplates.map((ct) => (
-                      <button key={ct.id} onClick={() => { selectTemplate(ct.basedOn, ct.settings); }} className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs hover:bg-[var(--hover-bg)]">
-                        <span>{ct.name}</span>
-                        {settings.bodySize === ct.settings.bodySize && settings.maxWidth === ct.settings.maxWidth ? <Check size={12} className="text-blue-600" /> : null}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+          {templateMenuDropdown}
         </div>
 
         <button onClick={() => setUiTheme((t) => (t === 'light' ? 'dark' : 'light'))} title="切换界面深浅色主题" className="btn-top">
@@ -600,6 +667,9 @@ export default function App() {
           </button>
         </div>
       </header>
+      )}
+      <input ref={fileInputRef} type="file" multiple accept=".md,.markdown,.txt,.zip,image/*" className="hidden" onChange={(e) => { if (e.target.files) handleIncomingFiles(Array.from(e.target.files)); e.target.value = ''; }} />
+      <input ref={backupInputRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => { if (e.target.files?.[0]) importProjectBackup(e.target.files[0]); e.target.value = ''; }} />
 
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {effectiveLeftOpen && (
@@ -614,7 +684,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="flex shrink-0 flex-wrap items-center gap-0.5 border-b border-[var(--border-subtle)] bg-[var(--panel-subtle)] px-2 py-1">
+              <div className="editor-toolbar flex shrink-0 flex-wrap items-center gap-0.5 border-b border-[var(--border-subtle)] bg-[var(--panel-subtle)] px-2 py-1">
                 <button onClick={() => editorRef.current?.wrapSelection('**', '**')} title="粗体" className="icon-btn"><Bold size={13} /></button>
                 <button onClick={() => editorRef.current?.wrapSelection('*', '*')} title="斜体" className="icon-btn"><Italic size={13} /></button>
                 <button onClick={() => editorRef.current?.wrapSelection('==', '==')} title="高亮" className="icon-btn text-[11px] font-bold">H</button>
@@ -690,14 +760,16 @@ export default function App() {
 
         {effectivePreviewOpen && (
           <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-[#eef0f4]">
-            <div className="flex shrink-0 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--panel-bg)] px-3 py-1.5">
-              <div className="flex items-center gap-2 text-xs">
-                <span className="inline-flex items-center gap-1.5 font-semibold"><Eye size={13} className="text-blue-600" /> 实时排版预览</span>
-                <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 dark:bg-blue-950/50 dark:text-blue-300">{currentTemplateName}</span>
+            <div data-testid="preview-toolbar" className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--panel-bg)] px-2 py-1.5 sm:px-3">
+              <div className="flex min-w-0 items-center gap-1.5 text-xs sm:gap-2">
+                <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-semibold"><Eye size={13} className="text-blue-600" /><span className="hidden sm:inline">实时排版预览</span><span className="sm:hidden">预览</span></span>
+                <span className="max-w-[96px] truncate rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 dark:bg-blue-950/50 dark:text-blue-300 sm:max-w-none">{currentTemplateName}</span>
                 <span className="hidden text-[11px] text-[var(--text-muted)] sm:inline">{settings.pageSize} · {settings.orientation === 'landscape' ? '横向' : '纵向'}</span>
               </div>
-              <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
-                <button onClick={() => setSyncScrollEnabled((v) => !v)} title="编辑器与预览滚动联动" className={'rounded-md px-2 py-0.5 ' + (syncScrollEnabled ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/40' : 'bg-[var(--hover-bg)]')}>滚动联动</button>
+              <div className="flex shrink-0 items-center gap-1.5 text-[11px] text-[var(--text-muted)] sm:gap-2">
+                {!isMobileLayout && (
+                  <button onClick={() => setSyncScrollEnabled((v) => !v)} title="编辑器与预览滚动联动" className={'whitespace-nowrap rounded-md px-2 py-0.5 ' + (syncScrollEnabled ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/40' : 'bg-[var(--hover-bg)]')}>滚动联动</button>
+                )}
                 <select
                   value={previewZoomSelect}
                   onChange={(e) => {
@@ -708,15 +780,15 @@ export default function App() {
                   }}
                   aria-label="预览缩放"
                   title="预览缩放不影响导出文档字号与纸张"
-                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--input-bg)] px-1.5 py-0.5 text-[11px]"
+                  className="max-w-[128px] rounded-md border border-[var(--border-subtle)] bg-[var(--input-bg)] px-1.5 py-0.5 text-[11px] sm:max-w-none"
                 >
                   <option value="fit">适应窗口宽度</option>
                   {[0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2].map((z) => <option key={z} value={String(z)}>{Math.round(z * 100)}%</option>)}
                 </select>
-                {previewZoomSelect !== '1' && (
+                {!isMobileLayout && previewZoomSelect !== 'fit' && previewZoomSelect !== '1' && (
                   <button onClick={() => { setPreviewZoom(1); setPreviewZoomSelect('1'); }} className="rounded border border-[var(--border-subtle)] px-1.5 py-0.5 hover:text-blue-600" title="恢复 100%">100%</button>
                 )}
-                <button onClick={quickDownloadMarkdown} className="hidden hover:text-blue-600 sm:inline">快速保存 .md (Ctrl+S)</button>
+                {!isMobileLayout && <button onClick={quickDownloadMarkdown} className="hidden hover:text-blue-600 sm:inline">快速保存 .md (Ctrl+S)</button>}
               </div>
             </div>
             <div className="min-h-0 flex-1">
@@ -770,38 +842,47 @@ export default function App() {
       </div>
 
       {isMobileLayout && (
-        <nav className="flex shrink-0 items-center justify-between gap-1 border-t border-[var(--border-subtle)] bg-[var(--panel-bg)] px-2 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5" aria-label="移动端主操作">
-          <div className="flex flex-1 items-center justify-around rounded-lg bg-[var(--panel-subtle)] p-0.5">
+        <nav className="flex shrink-0 items-center gap-1 border-t border-[var(--border-subtle)] bg-[var(--panel-bg)] px-2 pb-[max(0.375rem,env(safe-area-inset-bottom))] pt-1.5" aria-label="移动端主操作">
+          <div className="flex min-w-0 flex-1 items-center justify-around rounded-lg bg-[var(--panel-subtle)] p-0.5">
             {([['edit', '编辑', PenLine], ['preview', '预览', Eye], ['settings', '排版', SlidersHorizontal]] as const).map(([key, label, Icon]) => (
               <button
                 key={key}
                 data-testid={`mobile-tab-${key}`}
-                onClick={() => setMobileTab(key)}
-                className={`flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[11px] font-medium ${mobileTab === key ? 'bg-[var(--panel-bg)] text-blue-600 shadow-sm' : 'text-[var(--text-muted)]'}`}
+                onClick={() => { setMobileTab(key); setShowMoreMenu(false); }}
+                className={`flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[11px] font-medium whitespace-nowrap ${mobileTab === key ? 'bg-[var(--panel-bg)] text-blue-600 shadow-sm' : 'text-[var(--text-muted)]'}`}
               >
                 <Icon size={16} /> {label}
               </button>
             ))}
           </div>
-          <button onClick={() => {
-              const bridge = (window as any).MDStudioAndroidBridge;
-              if (runtimeMode === 'android' && bridge?.pickFile) bridge.pickFile();
-              else fileInputRef.current?.click();
-            }} title="打开本地 Markdown 文件" className="flex min-h-[44px] min-w-[46px] flex-col items-center justify-center rounded-lg px-1 text-[10px] font-medium text-[var(--text-primary)]">
-            <FolderOpen size={16} /> 打开
-          </button>
-          <button onClick={handlePasteClipboard} title="粘贴剪贴板文本" className="flex min-h-[44px] min-w-[46px] flex-col items-center justify-center rounded-lg px-1 text-[10px] font-medium text-[var(--text-primary)]">
-            <Clipboard size={16} /> 粘贴
-          </button>
-          <button onClick={runSmartFormat} title="智能排版" className="flex min-h-[44px] min-w-[48px] flex-col items-center justify-center rounded-lg px-1 text-[10px] font-semibold text-blue-600">
-            <Wand2 size={16} /> 智能
-          </button>
-          <button onClick={() => openExportDialog()} className="flex min-h-[44px] min-w-[54px] flex-col items-center justify-center rounded-lg bg-blue-600 px-2 text-[10px] font-semibold text-white">
-            <Download size={16} /> 导出
+          <button onClick={() => openExportDialog()} data-testid="mobile-export-btn" className="flex min-h-[44px] shrink-0 items-center justify-center gap-1 rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white shadow-sm">
+            <Download size={15} /> 导出
           </button>
         </nav>
       )}
 
+      {isMobileLayout ? (
+        mobileTab !== 'preview' ? (
+          <footer className="flex shrink-0 items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--panel-bg)] px-3 py-1 text-[10.5px] text-[var(--text-muted)]">
+            <div className="flex min-w-0 items-center gap-2 whitespace-nowrap">
+              <span>字数 {stats.words.toLocaleString()}</span>
+              <span>· {stats.minutes} 分钟</span>
+              {lastFormatBackup !== null && (
+                <button onClick={undoSmartFormat} className="flex items-center gap-1 rounded bg-amber-100 px-1.5 py-0.5 font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-200"><Undo2 size={10} />撤销排版</button>
+              )}
+            </div>
+            <button
+              onClick={() => setShowMathInspector(true)}
+              data-testid="math-inspector-btn"
+              title="点击打开公式检查器"
+              className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-[var(--hover-bg)] px-2 py-0.5"
+            >
+              <ShieldCheck size={11} className={mathSummary.failed ? 'text-red-500' : 'text-emerald-600'} />
+              公式 {mathSummary.total}{mathSummary.failed ? ` · ${mathSummary.failed} 失败` : ''}
+            </button>
+          </footer>
+        ) : null
+      ) : (
       <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] bg-[var(--panel-bg)] px-3.5 py-1.5 text-[11px] text-[var(--text-muted)]">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span>第 {cursorLine} 行</span>
@@ -821,7 +902,7 @@ export default function App() {
             className="flex items-center gap-1 rounded-md bg-[var(--hover-bg)] px-2 py-0.5 hover:text-blue-600"
           >
             <ShieldCheck size={12} className={mathSummary.failed ? 'text-red-500' : 'text-emerald-600'} />
-            公式 {mathSummary.total} 个 · {mathSummary.ok} 正常 · {mathSummary.warnings} 提示 · {mathSummary.failed} 失败
+            公式 {mathSummary.total} 个 · {mathSummary.ok} 可解析 · {mathSummary.warnings ? `其中 ${mathSummary.warnings} 条兼容提示 · ` : ''}{mathSummary.failed} 失败
           </button>
           <span>模板：<strong className="font-medium text-[var(--text-primary)]">{currentTemplateName}</strong></span>
           <span className="flex items-center gap-1.5">
@@ -830,15 +911,16 @@ export default function App() {
           </span>
         </div>
       </footer>
+      )}
 
       {smartResult && <SmartFormatModal before={smartResult.before} result={smartResult.result} onApply={applySmartFormat} onClose={() => setSmartResult(null)} />}
       {showMathInspector && <MathInspectorModal markdown={markdown} onGoToLine={(line) => { setMobileTab('edit'); setViewMode('edit'); editorRef.current?.goToLine(line); }} onClose={() => setShowMathInspector(false)} />}
       {showAboutModal && (
         <div className="fixed inset-0 z-[2500] flex items-center justify-center bg-black/40 p-4" onClick={() => setShowAboutModal(false)}>
-          <div className="flex max-h-[86dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--panel-bg)] shadow-2xl" onClick={(e) => e.stopPropagation()} data-testid="about-licenses-modal">
+          <div ref={aboutDialogRef} role="dialog" aria-modal="true" aria-labelledby="about-dialog-title" tabIndex={-1} className="flex max-h-[86dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--panel-bg)] shadow-2xl outline-none" onClick={(e) => e.stopPropagation()} data-testid="about-licenses-modal">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-3.5">
               <div>
-                <h2 className="text-sm font-bold">MD Studio {MD_STUDIO_VERSION_LABEL}</h2>
+                <h2 id="about-dialog-title" className="text-sm font-bold">MD Studio {MD_STUDIO_VERSION_LABEL}</h2>
                 <p className="mt-0.5 text-xs text-[var(--text-muted)]">Markdown 智能文档工坊 · 单文件本地运行</p>
               </div>
               <button onClick={() => setShowAboutModal(false)} className="rounded-lg p-1.5 hover:bg-[var(--hover-bg)]" aria-label="关闭关于窗口"><X size={16} /></button>
@@ -867,6 +949,12 @@ export default function App() {
           markdown={markdown} settings={settings} templateId={templateId} images={images} filesToken={filesToken}
           fileName={fileName} initialFormat={exportInitialFormat} onTargetFormatChange={setTargetFormat}
           onClose={() => setShowExport(false)} onNotify={notify}
+          exportPurpose={exportPurpose} mobilePdfPreset={mobilePdfPreset} mobileFontSize={mobileFontSize}
+          onChangeLayoutPrefs={(patch) => {
+            if (patch.exportPurpose) setExportPurpose(patch.exportPurpose);
+            if (patch.mobilePdfPreset) setMobilePdfPreset(patch.mobilePdfPreset);
+            if (patch.mobileFontSize) setMobileFontSize(patch.mobileFontSize);
+          }}
           onOpenBatch={(formats) => { setBatchInitialFormats(formats); setBatchPresetItems(undefined); setShowBatch(true); }}
         />
       )}

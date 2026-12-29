@@ -1,9 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   X, Download, FileCode2, FileText, FileType2, Package, CheckSquare, Square, AlertCircle,
-  ChevronDown, ChevronRight, CheckCircle2, FolderOpen, ExternalLink, Share2, Printer,
+  ChevronDown, ChevronRight, CheckCircle2, FolderOpen, ExternalLink, Share2, Printer, Smartphone, Monitor,
 } from 'lucide-react';
 import { ExportFormat, StyleSettings } from '../lib/types';
+import {
+  ExportPurpose, MobilePdfPreset, MOBILE_PDF_PRESETS, DEFAULT_MOBILE_FONT_SIZE,
+  MIN_MOBILE_FONT_SIZE, MAX_MOBILE_FONT_SIZE, resolveExportSettings, paperDimensionsMm,
+} from '../lib/mobileReading';
 import { convertDocument, convertMultiZipBackend } from '../lib/api';
 import { deriveDocumentTitle, sanitizeFileStem, ensureExtension, avoidDuplicateName } from '../lib/filename';
 import { convertSingleOffline, buildStandaloneHtmlOffline } from '../lib/offlineExport';
@@ -12,6 +16,7 @@ import {
   printStandaloneHtml, shareOrSaveFile, SaveOutcome,
 } from '../lib/runtime';
 import { createZipBlob } from '../lib/browserFiles';
+import { useDialogA11y } from './useDialogA11y';
 
 export interface FormatOption {
   id: ExportFormat;
@@ -49,6 +54,10 @@ interface Props {
   onClose: () => void;
   onNotify: (type: 'success' | 'error' | 'info', text: string) => void;
   onOpenBatch: (formats: ExportFormat[]) => void;
+  exportPurpose?: ExportPurpose;
+  mobilePdfPreset?: MobilePdfPreset;
+  mobileFontSize?: number;
+  onChangeLayoutPrefs?: (patch: { exportPurpose?: ExportPurpose; mobilePdfPreset?: MobilePdfPreset; mobileFontSize?: number }) => void;
 }
 
 interface SavedResultInfo {
@@ -79,11 +88,38 @@ function formatBytes(size?: number): string {
 export default function ExportModal({
   markdown, settings, templateId, images, filesToken, fileName = '未命名文档.md',
   initialFormat = 'pdf', onTargetFormatChange, onClose, onNotify, onOpenBatch,
+  exportPurpose: propPurpose, mobilePdfPreset: propPreset, mobileFontSize: propFontSize, onChangeLayoutPrefs,
 }: Props) {
   const runtimeMode = useMemo(() => detectRuntimeMode(), []);
+  const dialogRef = useDialogA11y(onClose);
   const hasBackend = runtimeMode === 'desktop-webview' || runtimeMode === 'desktop-browser';
   const isPureBrowser = runtimeMode === 'offline' || runtimeMode === 'android';
   const caps = useMemo(() => getRuntimeCapabilities(), []);
+  const [localPurpose, setLocalPurpose] = useState<ExportPurpose>(propPurpose || (runtimeMode === 'android' ? 'mobile' : 'formal'));
+  const [localPreset, setLocalPreset] = useState<MobilePdfPreset>(propPreset || 'phone-105');
+  const [localFontSize, setLocalFontSize] = useState<number>(propFontSize || DEFAULT_MOBILE_FONT_SIZE);
+  useEffect(() => { if (propPurpose) setLocalPurpose(propPurpose); }, [propPurpose]);
+  useEffect(() => { if (propPreset) setLocalPreset(propPreset); }, [propPreset]);
+  useEffect(() => { if (propFontSize) setLocalFontSize(propFontSize); }, [propFontSize]);
+  const purpose: ExportPurpose = propPurpose || localPurpose;
+  const mobilePdfPreset: MobilePdfPreset = propPreset || localPreset;
+  const mobileFontSize: number = propFontSize || localFontSize;
+  const updateLayoutPrefs = (patch: { exportPurpose?: ExportPurpose; mobilePdfPreset?: MobilePdfPreset; mobileFontSize?: number }) => {
+    if (patch.exportPurpose) setLocalPurpose(patch.exportPurpose);
+    if (patch.mobilePdfPreset) setLocalPreset(patch.mobilePdfPreset);
+    if (patch.mobileFontSize) setLocalFontSize(patch.mobileFontSize);
+    onChangeLayoutPrefs?.(patch);
+  };
+  const exportSettings = useMemo(
+    () => resolveExportSettings(settings, purpose, mobilePdfPreset, mobileFontSize),
+    [settings, purpose, mobilePdfPreset, mobileFontSize],
+  );
+  const pdfDims = paperDimensionsMm(exportSettings);
+
+  const purposeFormatNote = useMemo(() => {
+    if (purpose !== 'mobile') return '';
+    return '手机阅读已开启：HTML 随屏幕宽度自适应；PDF 使用固定窄页面（文字可选择复制，非动态重排）；Word 使用窄页小边距与可编辑样式（不等同于网页响应式）。';
+  }, [purpose]);
   const autoTitle = useMemo(
     () => deriveDocumentTitle({ markdown, docTitle: settings.docTitle, sourceFileName: fileName }),
     [markdown, settings.docTitle, fileName],
@@ -111,6 +147,20 @@ export default function ExportModal({
   const [refDocx, setRefDocx] = useState<File | null>(null);
   const refInputRef = useRef<HTMLInputElement>(null);
   const cleanStem = () => sanitizeFileStem(fileStem || autoTitle);
+  const exportOptions = useMemo(() => ({
+    allowRemote,
+    exportPurpose: purpose,
+    mobilePdfPreset,
+    mobileFontSize,
+    pageSize: exportSettings.pageSize,
+    orientation: exportSettings.orientation,
+    customWidth: exportSettings.customWidth,
+    customHeight: exportSettings.customHeight,
+    marginTop: exportSettings.marginTop,
+    marginRight: exportSettings.marginRight,
+    marginBottom: exportSettings.marginBottom,
+    marginLeft: exportSettings.marginLeft,
+  }), [allowRemote, purpose, mobilePdfPreset, mobileFontSize, exportSettings]);
 
   const toggleMulti = (f: ExportFormat) => {
     if (!supported(f)) return;
@@ -137,12 +187,11 @@ export default function ExportModal({
   const runPdfPrint = async () => {
     setProgressText('正在生成离线打印文档（公式缩放与中文排版适配中）…');
     const built = await buildStandaloneHtmlOffline({
-      markdown, settings: { ...settings, docTitle: cleanStem() }, templateId, images, allowRemote, interactive: false,
+      markdown, settings: { ...exportSettings, docTitle: cleanStem() }, templateId, images, allowRemote, interactive: false,
+      purpose, mobilePdfPreset, mobileFontSize,
     });
-    const baseW = settings.pageSize === 'A3' ? 297 : settings.pageSize === 'Letter' ? 215.9 : settings.pageSize === 'custom' ? settings.customWidth : 210;
-    const baseH = settings.pageSize === 'A3' ? 420 : settings.pageSize === 'Letter' ? 279.4 : settings.pageSize === 'custom' ? settings.customHeight : 297;
-    const effW = settings.orientation === 'landscape' ? Math.max(baseW, baseH) : Math.min(baseW, baseH);
-    const usablePx = Math.max(260, ((effW - settings.marginLeft - settings.marginRight) / 25.4) * 96);
+    const effW = pdfDims.widthMm;
+    const usablePx = Math.max(220, ((effW - exportSettings.marginLeft - exportSettings.marginRight) / 25.4) * 96);
     if (built.notes.length) setNotes((prev) => [...prev, ...built.notes]);
     if (runtimeMode === 'android') {
       const bridge = (window as any).MDStudioAndroidBridge;
@@ -153,7 +202,7 @@ export default function ExportModal({
           r.onerror = () => reject(new Error('打印文档读取失败'));
           r.readAsDataURL(new Blob([built.html], { type: 'text/html;charset=utf-8' }));
         });
-        bridge.printHtml(`${cleanStem()}.pdf`, dataUrl);
+        bridge.printHtml(`${cleanStem()}.pdf`, dataUrl, MOBILE_PDF_PRESETS[mobilePdfPreset].androidMediaSize, purpose === 'mobile');
         setShowPrintGuide(true);
         setResults((prev) => [...prev, { outcome: { status: 'browser-download', message: '已调用 Android 系统打印服务，请在打印界面选择「另存为 PDF」或连接打印机。' }, filename: `${cleanStem()}.pdf` }]);
         return;
@@ -187,12 +236,13 @@ export default function ExportModal({
             const fmt = usableFormats[i];
             const label = FORMAT_OPTIONS.find((f) => f.id === fmt)?.label || fmt;
             setProgressText(`正在生成 ${label} (${i + 1}/${usableFormats.length})…`);
-            const r = await convertSingleOffline(fmt, { markdown, settings: { ...settings, docTitle: '' }, templateId, images, allowRemote });
+            const r = await convertSingleOffline(fmt, { markdown, settings: { ...settings, docTitle: '' }, templateId, images, allowRemote, purpose, mobilePdfPreset, mobileFontSize });
             if (r.ok && r.blob) {
               okCount++;
               const ext = FORMAT_OPTIONS.find((f) => f.id === fmt)?.ext || '.bin';
               const extraTag = fmt === 'md-clean' ? '-clean' : fmt === 'html-zip' ? '-site' : '';
-              const name = avoidDuplicateName(`${stem}${extraTag}${ext}`, usedNames);
+              const purposeTag = purpose === 'mobile' && (fmt === 'html' || fmt === 'docx') ? '-手机阅读' : '';
+              const name = avoidDuplicateName(`${stem}${extraTag}${purposeTag}${ext}`, usedNames);
               entries[name] = new Uint8Array(await r.blob.arrayBuffer());
             } else {
               notesAll.push(`[${label}] 转换失败：${r.error || '未知错误'}`);
@@ -210,7 +260,7 @@ export default function ExportModal({
           setProgressText(`正在后端生成 ${usableFormats.length} 种格式并打包 ZIP…`);
           const refB64 = refDocx ? await base64FromBlob(refDocx) : null;
           const res = await convertMultiZipBackend({
-            markdown, formats: usableFormats, templateId, settings, options: { allowRemote },
+            markdown, formats: usableFormats, templateId, settings, options: exportOptions,
             filesToken, images, referenceDocxB64: refB64, zipStem: stem,
           });
           setNotes(res.notes);
@@ -226,13 +276,13 @@ export default function ExportModal({
         let blob: Blob;
         let notesOut: string[] = [];
         if (isPureBrowser) {
-          const r = await convertSingleOffline(fmt, { markdown, settings: { ...settings, docTitle: '' }, templateId, images, allowRemote });
+          const r = await convertSingleOffline(fmt, { markdown, settings: { ...settings, docTitle: '' }, templateId, images, allowRemote, purpose, mobilePdfPreset, mobileFontSize });
           if (!r.ok || !r.blob) throw new Error(r.error || '转换失败');
           blob = r.blob;
           notesOut = r.notes || [];
         } else {
           const res = await convertDocument(
-            { markdown, format: fmt, templateId, settings, images, filesToken, options: { allowRemote, customWidth: settings.customWidth, customHeight: settings.customHeight } },
+            { markdown, format: fmt, templateId, settings, images, filesToken, options: exportOptions },
             fmt === 'docx' ? refDocx : null,
           );
           const bin = atob(res.data);
@@ -256,12 +306,12 @@ export default function ExportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-900/50 p-2 backdrop-blur-sm sm:p-4">
-      <div className="flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white text-slate-800 shadow-2xl dark:bg-slate-900 dark:text-slate-100">
+    <div className="fixed inset-0 z-[1500] flex items-center justify-center bg-slate-900/50 p-2 backdrop-blur-sm sm:p-4">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="export-dialog-title" tabIndex={-1} className="flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white text-slate-800 shadow-2xl outline-none dark:bg-slate-900 dark:text-slate-100">
         <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5 sm:px-6 sm:py-4 dark:border-slate-800">
           <div className="min-w-0">
-            <h2 className="text-base font-bold">导出文档</h2>
-            <p className="mt-0.5 truncate text-xs text-slate-500">{caps.label} · 全程本地处理，不上传第三方服务器</p>
+            <h2 id="export-dialog-title" className="text-base font-bold">导出文档</h2>
+            <p className="mt-0.5 truncate text-xs text-slate-500">全程本地处理 · 文件不上传第三方服务器</p>
           </div>
           <button onClick={onClose} className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="关闭导出窗口"><X size={20} /></button>
         </div>
@@ -278,6 +328,86 @@ export default function ExportModal({
               className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
             />
             <p className="mt-1.5 text-[11px] text-slate-500">默认按优先级自动识别：您填写的文档标题 → YAML title → 第一个一级标题 → 原文件名 → 首行文本；手动修改后切换格式不会被覆盖。</p>
+          </section>
+
+          <section>
+            <div className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-slate-500">排版用途</div>
+            <div data-testid="export-purpose-group" className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                data-testid="purpose-formal-btn"
+                onClick={() => updateLayoutPrefs({ exportPurpose: 'formal' })}
+                className={`flex items-start gap-2 rounded-xl border-2 p-2.5 text-left transition-colors min-[360px]:gap-2.5 min-[360px]:p-3 ${purpose === 'formal' ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/30' : 'border-slate-200 hover:border-blue-300 dark:border-slate-700'}`}
+              >
+                <Monitor size={20} className={`mt-0.5 shrink-0 ${purpose === 'formal' ? 'text-blue-600' : 'text-slate-400'}`} />
+                <span>
+                  <span className="block text-[13px] font-semibold min-[360px]:text-sm">打印／正式文档</span>
+                  <span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">沿用当前模板与 A4/信纸页面设置</span>
+                </span>
+              </button>
+              <button
+                type="button"
+                data-testid="purpose-mobile-btn"
+                onClick={() => updateLayoutPrefs({ exportPurpose: 'mobile' })}
+                className={`flex items-start gap-2 rounded-xl border-2 p-2.5 text-left transition-colors min-[360px]:gap-2.5 min-[360px]:p-3 ${purpose === 'mobile' ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/30' : 'border-slate-200 hover:border-blue-300 dark:border-slate-700'}`}
+              >
+                <Smartphone size={20} className={`mt-0.5 shrink-0 ${purpose === 'mobile' ? 'text-blue-600' : 'text-slate-400'}`} />
+                <span>
+                  <span className="block text-[13px] font-semibold min-[360px]:text-sm">手机阅读</span>
+                  <span className="mt-0.5 block text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">适合 Android 与窄屏手机的阅读排版</span>
+                </span>
+              </button>
+            </div>
+            {purpose === 'mobile' && (
+              <div data-testid="mobile-reading-options" className="mt-3 space-y-3 rounded-xl border border-blue-200 bg-blue-50/40 p-3.5 dark:border-blue-900/40 dark:bg-blue-950/20">
+                <div>
+                  <label htmlFor="mobile-font-size-select" className="mb-1.5 block text-xs font-semibold">手机版正文字号：{mobileFontSize} px</label>
+                  <input
+                    id="mobile-font-size-select"
+                    data-testid="mobile-font-size-range"
+                    type="range"
+                    min={MIN_MOBILE_FONT_SIZE}
+                    max={MAX_MOBILE_FONT_SIZE}
+                    step={1}
+                    value={mobileFontSize}
+                    onChange={(e) => updateLayoutPrefs({ mobileFontSize: Number(e.target.value) })}
+                    className="w-full accent-blue-600"
+                  />
+                  <div className="flex justify-between text-[10px] text-slate-500"><span>{MIN_MOBILE_FONT_SIZE} px（紧凑）</span><span>推荐 17–18 px</span><span>{MAX_MOBILE_FONT_SIZE} px（大字）</span></div>
+                </div>
+                {selected.includes('pdf') && (
+                  <div>
+                    <div className="mb-1.5 text-xs font-semibold">手机阅读 PDF 纸张预设（固定页面，不随屏幕重排）</div>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      {(Object.keys(MOBILE_PDF_PRESETS) as MobilePdfPreset[]).map((key) => (
+                        <button
+                          key={key}
+                          type="button"
+                          data-testid={`pdf-preset-${key}`}
+                          onClick={() => updateLayoutPrefs({ mobilePdfPreset: key })}
+                          className={`rounded-lg border px-2.5 py-2 text-left text-xs ${mobilePdfPreset === key ? 'border-blue-500 bg-blue-100/80 font-semibold text-blue-900 dark:bg-blue-900/40 dark:text-blue-100' : 'border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900'}`}
+                        >
+                          {MOBILE_PDF_PRESETS[key].label}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="mt-1.5 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">{MOBILE_PDF_PRESETS[mobilePdfPreset].desc}。不会直接拿手机像素当纸张尺寸，而是使用通用毫米页面。</p>
+                  </div>
+                )}
+                <div className="rounded-lg bg-white/80 p-2.5 text-[11px] leading-relaxed text-slate-600 dark:bg-slate-900/60 dark:text-slate-300">
+                  {purposeFormatNote}
+                  <br />
+                  {caps.pdfMode === 'browser-print'
+                    ? purpose === 'mobile' && selected.includes('pdf')
+                      ? '提示：浏览器打印窗口不一定识别自定义窄纸（如 105×190mm），若打印选项没有该尺寸，可在打印设置里手动填自定义纸张宽度，或选择 A5。桌面后端 PDF 可精确按毫米尺寸生成。'
+                      : '离线打印 PDF 时，请在浏览器打印对话框中选择「另存为 PDF」并确认边距。'
+                    : ''}
+                  {isPureBrowser && purpose === 'mobile' && !selected.includes('pdf') && (
+                    selected.includes('html') ? '当前包含 HTML：在手机浏览器或微信/QQ 浏览器中打开导出文件即可自适应阅读。' : ''
+                  )}
+                </div>
+              </div>
+            )}
           </section>
 
           <section>
@@ -436,7 +566,7 @@ export default function ExportModal({
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3 sm:px-6 sm:py-4 dark:border-slate-800 dark:bg-slate-950">
           <span className="text-xs text-slate-500">{progressText || `已勾选 ${selected.filter((x) => supported(x)).length} 种格式`}</span>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex w-full flex-wrap gap-2 min-[360px]:w-auto">
             <button onClick={onClose} className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">关闭</button>
             <button
               onClick={() => { onClose(); onOpenBatch(selected.length ? selected.filter((x) => supported(x)) : ['html']); }}
@@ -448,7 +578,7 @@ export default function ExportModal({
               disabled={busy}
               data-testid="export-submit-btn"
               onClick={() => doExport(selected)}
-              className="flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-50 min-[360px]:w-auto"
             >
               <Download size={14} /> {busy ? '正在转换…' : selected.filter((x) => supported(x)).length > 1 ? `一键全部导出 (${selected.filter((x) => supported(x)).length} 种)` : '立即导出'}
             </button>

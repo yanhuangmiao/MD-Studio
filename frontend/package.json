@@ -1,7 +1,7 @@
 {
   "name": "md-studio-frontend",
   "private": true,
-  "version": "0.3.0-beta",
+  "version": "0.3.3-beta",
   "author": "yanhuangmiao",
   "type": "module",
   "scripts": {

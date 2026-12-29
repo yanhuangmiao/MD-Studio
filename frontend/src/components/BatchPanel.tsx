@@ -9,6 +9,7 @@ import { importFilesInBrowser, createZipBlob } from '../lib/browserFiles';
 import { convertSingleOffline } from '../lib/offlineExport';
 import { deriveDocumentTitle, avoidDuplicateName, sanitizeFileStem } from '../lib/filename';
 import { fetchBatchZipBlob } from '../lib/api';
+import { useDialogA11y } from './useDialogA11y';
 
 export interface BatchFileItem {
   id: string;
@@ -30,6 +31,7 @@ interface Props {
 
 export default function BatchPanel({ initialFormats, initialItems, currentMarkdown, currentName, settings, images: outerImages = {}, onClose, onNotify }: Props) {
   const rmode = detectRuntimeMode();
+  const dialogRef = useDialogA11y(onClose);
   const offline = rmode === 'offline' || rmode === 'android';
   const [items, setItems] = useState<BatchFileItem[]>(initialItems || []);
   const [formats, setFormats] = useState<ExportFormat[]>(initialFormats?.length ? initialFormats.filter((f) => offline ? f !== 'pdf' && f !== 'epub' && f !== 'rtf' && f !== 'tex' : true) : (offline ? ['html', 'docx'] : ['pdf', 'docx']));
@@ -253,16 +255,16 @@ export default function BatchPanel({ initialFormats, initialItems, currentMarkdo
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-      <div className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white text-slate-800 shadow-2xl dark:bg-slate-900 dark:text-slate-100">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="batch-dialog-title" tabIndex={-1} className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white text-slate-800 shadow-2xl outline-none dark:bg-slate-900 dark:text-slate-100">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
             <Layers size={20} className="text-blue-600" />
             <div>
-              <h2 className="text-base font-bold">批量自动转换模式</h2>
+              <h2 id="batch-dialog-title" className="text-base font-bold">批量自动转换模式</h2>
               <p className="text-xs text-slate-500">批量上传 Markdown · 统一模板与格式 · 自动按标题命名 · 独立错误隔离 · 打包下载</p>
             </div>
           </div>
-          <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"><X size={20} /></button>
+          <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="关闭批量转换窗口"><X size={20} /></button>
         </div>
 
         <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-6 lg:flex-row lg:overflow-hidden">

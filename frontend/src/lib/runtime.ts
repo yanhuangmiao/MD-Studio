@@ -1,4 +1,5 @@
 import { ExportFormat, StyleSettings } from './types';
+import type { ExportPurpose, MobilePdfPreset } from './mobileReading';
 
 export type RuntimeMode = 'desktop-webview' | 'desktop-browser' | 'offline' | 'android';
 
@@ -60,9 +61,12 @@ export function printStandaloneHtml(html: string, usableWidthPx = 680): Promise<
           // Auto-fit wide formulas before print
           doc.querySelectorAll('.katex-display-wrap').forEach((wrap) => {
             const el = wrap as HTMLElement;
-            const inner = (el.querySelector('.katex-display') || el.querySelector('.katex')) as HTMLElement | null;
+            const inner = el.querySelector('.katex-display') as HTMLElement || el.querySelector('.katex') as HTMLElement | null;
             if (inner && inner.scrollWidth > usableWidthPx) {
-              const ratio = Math.max(0.42, (usableWidthPx - 8) / inner.scrollWidth);
+              const ratio = Math.max(0.45, (usableWidthPx - 8) / inner.scrollWidth);
+              inner.style.width = 'max-content';
+              inner.style.minWidth = '0';
+              inner.style.maxWidth = 'none';
               inner.style.display = 'inline-block';
               inner.style.transformOrigin = 'left top';
               inner.style.transform = `scale(${ratio})`;
@@ -337,7 +341,7 @@ export async function openExportedPath(path: string, folderOnly = false): Promis
 
 export interface DesktopPersistedState {
   draft?: string;
-  prefs?: { templateId: string; settings: StyleSettings; uiTheme: 'light' | 'dark' };
+  prefs?: { templateId: string; settings: StyleSettings; uiTheme: 'light' | 'dark'; exportPurpose?: ExportPurpose; mobilePdfPreset?: MobilePdfPreset; mobileFontSize?: number };
   history?: any[];
   templates?: any[];
   lastDir?: string;

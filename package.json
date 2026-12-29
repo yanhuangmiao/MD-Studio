@@ -1,6 +1,6 @@
 {
   "name": "md-studio",
-  "version": "0.3.0",
+  "version": "0.3.3",
   "private": true,
   "license": "GPL-3.0-only",
   "description": "MD Studio - 单文件离线 Markdown 智能文档工坊（源码构建辅助脚本）",

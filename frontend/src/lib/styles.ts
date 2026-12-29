@@ -16,7 +16,7 @@ export function pageMarginCss(s: StyleSettings): string {
   return `${s.marginTop}mm ${s.marginRight}mm ${s.marginBottom}mm ${s.marginLeft}mm`;
 }
 
-export function buildDocumentCss(s: StyleSettings, templateId: string, forPrint = false): string {
+export function buildDocumentCss(s: StyleSettings, templateId: string, forPrint = false, options?: { mobilePurpose?: boolean }): string {
   const tpl = getTemplate(templateId);
   const bodyStack = `${s.latinFont}, ${s.bodyFont}`;
   const headStack = `${s.latinFont}, ${s.headingFont}`;
@@ -167,8 +167,9 @@ html, body { margin:0; padding:0; }
 .code-block-wrap.code-ln-counter-mode .code-line { counter-increment: line; }
 .code-block-wrap.code-ln-counter-mode .code-line::before { content: counter(line); display: inline-block; width: 2.6em; opacity: .45; user-select: none; text-align: right; padding-right: 12px; color: inherit; }
 .mermaid-block { text-align: center; margin: 1.4em 0; break-inside: avoid-page; page-break-inside: avoid; padding: 10px; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; cursor: zoom-in; }
-.mermaid-svg { overflow-x: auto; max-width: 100%; text-align: center; }
+.mermaid-svg { overflow-x: visible; max-width: 100%; text-align: center; }
 .mermaid-block svg { max-width: 100% !important; height: auto !important; margin: 0 auto; }
+.mmd-hint { margin: -0.4em 0 0.9em; text-align: center; font-size: 11px; line-height: 1.4; color: #6b7280; }
 .mermaid-block foreignObject { overflow: visible !important; }
 .mermaid-block foreignObject > div { word-break: keep-all; overflow-wrap: anywhere; white-space: normal; line-height: 1.45; }
 @media (max-width: 640px) {
@@ -203,10 +204,19 @@ ${forPrint ? `
 @media print {
   html, body { background: #ffffff !important; }
   .doc-page { max-width: none !important; width: 100% !important; margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; }
-  .code-copy-btn, .no-print { display: none !important; }
+  .code-copy-btn, .no-print, .mmd-hint { display: none !important; }
   .doc-body h1, .doc-body h2, .doc-body h3, .doc-body h4 { break-after: avoid-page !important; }
   .cover-page { min-height: 80vh; border-bottom: none; }
   .doc-watermark { position: fixed !important; display: flex !important; }
+  ${options?.mobilePurpose ? `
+  .doc-body p { line-height: 1.7 !important; }
+  .doc-body table { table-layout: auto !important; font-size: 0.8em !important; }
+  .doc-body table th, .doc-body table td { padding: 5px 6px !important; word-break: break-word !important; overflow-wrap: anywhere !important; }
+  .doc-body pre, .code-block-wrap pre { white-space: pre-wrap !important; overflow-wrap: anywhere !important; font-size: 12px !important; }
+  .doc-body pre code { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+  .code-line { white-space: pre-wrap !important; overflow-wrap: anywhere !important; word-break: break-word !important; }
+  .doc-body img { max-width: 100% !important; height: auto !important; }
+  ` : ''}
 }
 ` : ''}
 `;

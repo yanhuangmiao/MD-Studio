@@ -1,6 +1,6 @@
 import noticesJson from '../assets/third-party-notices.json';
 
-export const MD_STUDIO_VERSION_LABEL = 'v0.3.0 Beta';
+export const MD_STUDIO_VERSION_LABEL = 'v0.3.3 Beta';
 export const PROJECT_LICENSE_NAME = 'GPL-3.0-only';
 export const MD_STUDIO_AUTHOR = 'yanhuangmiao';
 

@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import * as Diff from 'diff';
 import { X, Check, AlertTriangle, Sparkles, Undo2, FileDiff } from 'lucide-react';
 import { SmartFormatResult } from '../lib/smartFormat';
+import { useDialogA11y } from './useDialogA11y';
 
 interface Props {
   before: string;
@@ -12,22 +13,23 @@ interface Props {
 
 export default function SmartFormatModal({ before, result, onApply, onClose }: Props) {
   const diffParts = useMemo(() => Diff.diffLines(before, result.text), [before, result.text]);
+  const dialogRef = useDialogA11y(onClose);
   const addCount = diffParts.filter((d) => d.added).reduce((s, d) => s + (d.count || 0), 0);
   const delCount = diffParts.filter((d) => d.removed).reduce((s, d) => s + (d.count || 0), 0);
   const unchanged = before === result.text;
 
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-      <div className="flex h-[86vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white text-slate-800 shadow-2xl dark:bg-slate-900 dark:text-slate-100">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="smart-format-dialog-title" tabIndex={-1} className="flex h-[86vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white text-slate-800 shadow-2xl outline-none dark:bg-slate-900 dark:text-slate-100">
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white"><Sparkles size={18} /></div>
             <div>
-              <h2 className="text-base font-bold">智能排版 · 差异预览</h2>
+              <h2 id="smart-format-dialog-title" className="text-base font-bold">智能排版 · 差异预览</h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">本地规则处理 · 不修改代码块、数学公式或正文语义 · 应用后可随时撤销</p>
             </div>
           </div>
-          <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"><X size={20} /></button>
+          <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800" aria-label="关闭智能排版预览"><X size={20} /></button>
         </div>
 
         <div className="grid max-h-[210px] shrink-0 grid-cols-1 gap-3 overflow-y-auto border-b border-slate-200 bg-slate-50 p-4 md:grid-cols-2 dark:border-slate-800 dark:bg-slate-950/60">

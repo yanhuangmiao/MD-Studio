@@ -92,10 +92,30 @@ export default function PreviewPane({
 ${MEDIA_VIEWER_CSS}
 html, body { background: #eef0f4; }
 body { margin: 0; padding: 22px 20px 60px; }
-#zoom-wrap { transform-origin: top left; margin: 0 auto; width: fit-content; }
+#zoom-wrap { transform-origin: top left; margin: 0 auto; width: 100%; max-width: 100%; }
 .doc-page { width: 100% !important; box-sizing: border-box; box-shadow: 0 2px 20px rgba(15,23,42,.07); border-radius: 10px; margin: 0 auto; padding: 36px 40px !important; max-width: ${settings.maxWidth}px !important; overflow-wrap: break-word; }
-.table-scroll { max-width: 100%; overflow-x: auto; }
-@media (max-width: 640px) { body { padding: 0; } .doc-page { border-radius: 0; padding: 18px 14px !important; box-shadow: none; } .doc-body { font-size: 14px !important; } }
+.table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (min-width: 641px) { #zoom-wrap { width: fit-content; } }
+@media (max-width: 640px) {
+  body { padding: 0; overflow-x: hidden; }
+  #zoom-wrap { width: 100% !important; max-width: 100% !important; }
+  .doc-page { width: 100% !important; max-width: 100% !important; border-radius: 0; padding: 16px 14px 40px !important; box-shadow: none; letter-spacing: 0 !important; }
+  .doc-body { font-size: 15px !important; }
+  .doc-body p, .doc-body li, .doc-body blockquote p, .doc-body .doc-toc li { text-align: left !important; text-indent: 0 !important; }
+  .doc-body h1 { font-size: 1.5em !important; line-height: 1.32 !important; }
+  .doc-body h2 { font-size: 1.25em !important; line-height: 1.38 !important; }
+  .doc-body h3 { font-size: 1.12em !important; }
+  .doc-body h4, .doc-body h5, .doc-body h6 { font-size: 1em !important; }
+  .doc-body a { word-break: break-word !important; }
+  .doc-body table { width: max-content !important; min-width: 100% !important; max-width: none !important; font-size: 0.88em !important; }
+  .doc-body table th, .doc-body table td { min-width: 4em; max-width: 15em; padding: 7px 9px !important; word-break: break-word !important; overflow-wrap: anywhere !important; }
+  .doc-body img { max-width: 100% !important; height: auto !important; }
+  .doc-body pre { font-size: 12.5px !important; }
+  .katex-display, .katex-display-wrap { max-width: 100% !important; overflow-x: auto !important; }
+  .mermaid-block { max-width: 100% !important; overflow-x: auto !important; }
+  .mermaid-svg { max-width: 100%; overflow-x: visible; }
+  .mermaid-block svg { max-width: 100% !important; height: auto !important; }
+}
 </style></head>
 <body><div id="zoom-wrap"><div id="preview-root"></div></div>
 <script>${viewerJs}</script>
@@ -192,10 +212,18 @@ body { margin: 0; padding: 22px 20px 60px; }
     const docObj = iframe?.contentDocument;
     const wrap = docObj?.getElementById('zoom-wrap') as HTMLElement | null;
     if (!iframe || !docObj || !wrap) return;
+    const narrow = iframe.clientWidth <= 640;
+    if (docObj.body) {
+      docObj.body.style.overflowX = narrow ? (zoom === 'fit' ? 'hidden' : (Number(zoom) > 1 ? 'auto' : 'hidden')) : '';
+    }
     if (zoom === 'fit') {
+      if (narrow) {
+        wrap.style.zoom = '1';
+        return;
+      }
       const naturalPageWidth = settings.maxWidth + 40;
       const avail = iframe.clientWidth - 4;
-      const z = avail < 560 ? 1 : Math.max(0.35, Math.min(1, avail / naturalPageWidth));
+      const z = Math.max(0.35, Math.min(1, avail / naturalPageWidth));
       wrap.style.zoom = String(z);
     } else {
       wrap.style.zoom = String(zoom);

@@ -1,4 +1,5 @@
 import { SavedTemplate, StyleSettings } from './types';
+import type { ExportPurpose, MobilePdfPreset } from './mobileReading';
 
 export const STORAGE_KEYS = {
   draft: 'mdstudio.draft.v1',
@@ -18,6 +19,9 @@ export interface SavedPrefs {
   templateId: string;
   settings: StyleSettings;
   uiTheme: 'light' | 'dark';
+  exportPurpose?: ExportPurpose;
+  mobilePdfPreset?: MobilePdfPreset;
+  mobileFontSize?: number;
 }
 
 export function loadDraft(): string | null {

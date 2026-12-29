@@ -6,6 +6,7 @@ import { smartFormat, unwrapOuterFence } from './lib/smartFormat';
 import { assembleStandaloneHtml, buildReaderCss } from './lib/standaloneHtml';
 import { toCanonicalMathMarkdown, protectMathPipesInTables, analyzeMath, convertLatexToOmml, renderMathOutcome } from './lib/mathEngine';
 import { inlineSvgStyles } from './lib/inlineSvgStyles';
+import { buildMobileReadingCss, resolveExportSettings } from './lib/mobileReading';
 
 export default {
   renderMarkdown,
@@ -27,4 +28,6 @@ export default {
   convertLatexToOmml,
   renderMathOutcome,
   inlineSvgStyles,
+  buildMobileReadingCss,
+  resolveExportSettings,
 };

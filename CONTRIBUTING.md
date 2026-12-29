@@ -45,7 +45,7 @@ python scripts/math_stats.py
 python -m pip install playwright pypdf
 python -m playwright install chromium
 python scripts/verify_offline_release.py \
-  --html frontend/dist-offline/MD-Studio-0.3.0-Offline.html \
+  --html frontend/dist-offline/MD-Studio-0.3.3-Offline.html \
   --out-dir ./test-artifacts
 ```
 

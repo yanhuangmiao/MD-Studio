@@ -124,7 +124,7 @@ function offlineSingleFilePlugin(): Plugin {
         if (/<link[^>]+rel=["']stylesheet["'][^>]+href=/i.test(realHead)) {
           throw new Error('离线单文件构建失败：发现外部 stylesheet link');
         }
-        const version = process.env.MDSTUDIO_VERSION || 'v0.3.0';
+        const version = process.env.MDSTUDIO_VERSION || 'v0.3.3';
         const noticeTag = `<script type="application/json" id="mdstudio-third-party-notices">${JSON.stringify(noticesJson).replace(/<\/script/gi, '<\\/script').replace(/</g, '\\u003c')}</script>`;
         const licenseMeta = '<meta name="license" content="GPL-3.0-only">';
         const authorMeta = '<meta name="author" content="yanhuangmiao">';
@@ -133,7 +133,7 @@ function offlineSingleFilePlugin(): Plugin {
         }
         const lastHeadClose = html.lastIndexOf('</head>');
         if (lastHeadClose >= 0 && !html.slice(lastHeadClose - 150000, lastHeadClose).includes('id="mdstudio-third-party-notices"')) {
-          html = html.slice(0, lastHeadClose) + `${licenseMeta}\n${noticeTag}\n<!-- MD Studio v0.3.0 Beta is licensed under GPL-3.0-only. Third-party notices above. -->\n` + html.slice(lastHeadClose);
+          html = html.slice(0, lastHeadClose) + `${licenseMeta}\n${noticeTag}\n<!-- MD Studio ${version} Beta is licensed under GPL-3.0-only. Third-party notices above. -->\n` + html.slice(lastHeadClose);
         }
         const target = path.join(outDir, `MD-Studio-${version}-Offline.html`);
         const tempTarget = path.join(outDir, '.offline-build-' + process.pid + '.tmp');

@@ -222,6 +222,7 @@ export default function SettingsPanel({
             <ToggleField label="一级标题前自动分页" checked={settings.pageBreakBeforeH1} onChange={(v) => onChange({ pageBreakBeforeH1: v })} />
             <div className="rounded-lg bg-[var(--panel-subtle)] p-2.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
               分页保护已内置：标题不单独留在页底、图片/短代码/公式避免跨页切割、长表格自动重复表头、正文控制孤行寡行。
+              <br />「手机阅读」排版用途可在「导出」窗口中选择；开启后导出的 PDF/Word 会自动采用窄页面，不受此处 A4 尺寸限制。
             </div>
           </div>
         )}

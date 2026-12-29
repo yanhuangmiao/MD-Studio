@@ -10,6 +10,20 @@ import { analyzeMath } from './mathEngine';
 import { renderMermaidSvg } from './mermaidLoader';
 import { isSafeImageSrc, describeImageSource } from './imageRules';
 import katexInlineCssRaw from '../assets/katex-inline.css?raw';
+import { ExportPurpose, MobilePdfPreset, resolveExportSettings, DEFAULT_MOBILE_FONT_SIZE, clampMobileFontSize } from './mobileReading';
+
+export interface ExportLayoutOptions {
+  purpose?: ExportPurpose;
+  mobilePdfPreset?: MobilePdfPreset;
+  mobileFontSize?: number;
+}
+
+function applyExportPurposeSettings(settings: StyleSettings, opts?: ExportLayoutOptions): StyleSettings {
+  const purpose = opts?.purpose || 'formal';
+  const preset = opts?.mobilePdfPreset || 'phone-105';
+  const fs = clampMobileFontSize(opts?.mobileFontSize || settings.bodySize || DEFAULT_MOBILE_FONT_SIZE);
+  return resolveExportSettings(settings, purpose, preset, fs);
+}
 
 let cachedKatexCss: string | null = null;
 
@@ -115,10 +129,17 @@ export async function buildStandaloneHtmlOffline(opts: {
   images: Record<string, string>;
   allowRemote: boolean;
   interactive?: boolean;
+  purpose?: ExportPurpose;
+  mobilePdfPreset?: MobilePdfPreset;
+  mobileFontSize?: number;
 }): Promise<{ html: string; filename: string; notes: string[]; doc: RenderedDocument }> {
-  const { markdown, settings, templateId, images, allowRemote, interactive = true } = opts;
+  const { markdown, templateId, images, allowRemote, interactive = true, purpose = 'formal' } = opts;
+  const baseSettings = { ...opts.settings };
+  const settings = purpose === 'mobile'
+    ? resolveExportSettings(baseSettings, 'mobile', opts.mobilePdfPreset || 'phone-105', clampMobileFontSize(opts.mobileFontSize || baseSettings.bodySize || DEFAULT_MOBILE_FONT_SIZE))
+    : { ...baseSettings, docTitle: baseSettings.docTitle || '' };
   const resolved = resolveImagesInMarkdown(markdown, images);
-  const s = { ...settings, docTitle: settings.docTitle || '' };
+  const s = { ...settings };
   const doc = renderMarkdown(resolved.markdown, s, templateId, { preview: false });
   const { svgs, errors } = await renderMermaidSvgsInDocument(document, resolved.markdown);
   const bodyWithMermaid = injectMermaidSvgsIntoHtml(doc.bodyHtml, svgs);
@@ -139,6 +160,8 @@ export async function buildStandaloneHtmlOffline(opts: {
     cssExtra: printCss,
     interactive,
     allowRemote,
+    purpose,
+    mobileFontSize: clampMobileFontSize(opts.mobileFontSize || baseSettings.bodySize || DEFAULT_MOBILE_FONT_SIZE),
   });
   if (!interactive) {
     // Ensure print-only HTML never loads remote assets or reader chrome
@@ -167,7 +190,10 @@ export async function buildStandaloneHtmlOffline(opts: {
     if (removed) notes.push(`${removed} 张外部网络图片因未授权访问网络而未内嵌，已用占位说明保留位置。`);
   }
   const title = (doc.meta.filename || doc.meta.title || '文档').replace(/[\\/:*?"<>|]+/g, '_');
-  return { html, filename: `${title}.html`, notes, doc };
+  if (purpose === 'mobile') {
+    notes.push('手机阅读 HTML：在窄屏设备上随视口宽度自适应重排；宽表格、超宽公式、代码块和宽图表在各自区域内横向滑动或点击放大。桌面浏览器打开时会以居中阅读栏显示，不会固定为手机像素宽度。');
+  }
+  return { html, filename: `${title}${purpose === 'mobile' ? '-手机阅读' : ''}.html`, notes, doc };
 }
 
 function escapeXml(s: string): string {
@@ -185,27 +211,31 @@ export interface OfflineExportItemResult {
 
 export async function convertSingleOffline(
   fmt: ExportFormat,
-  opts: { markdown: string; settings: StyleSettings; templateId: string; images: Record<string, string>; allowRemote: boolean },
+  opts: { markdown: string; settings: StyleSettings; templateId: string; images: Record<string, string>; allowRemote: boolean } & ExportLayoutOptions,
 ): Promise<OfflineExportItemResult> {
   const { markdown, settings, templateId, images, allowRemote } = opts;
+  const purpose: ExportPurpose = opts.purpose || 'formal';
+  const effSettings = applyExportPurposeSettings(settings, opts);
+  const purposeNotes = purpose === 'mobile' && (fmt === 'pdf' || fmt === 'docx')
+    ? purpose === 'mobile' && fmt === 'pdf'
+      ? ['手机阅读 PDF 使用固定窄页面尺寸，不会像网页一样随屏幕动态重排；文字保持矢量可选择复制。若从浏览器打印对话框另存，请以预览为准确认纸张方向与边距。']
+      : ['手机阅读 Word 使用窄页面与小边距以便在手机上显示更多正文，但 DOCX 在固定排版软件中仍按页宽排版，不等同于响应式网页；可在 Word/阅读器中切换「移动视图/适应手机」获得重排。']
+    : [];
   try {
     if (fmt === 'html') {
-      const r = await buildStandaloneHtmlOffline({ markdown, settings, templateId, images, allowRemote });
+      const r = await buildStandaloneHtmlOffline({ markdown, settings, templateId, images, allowRemote, purpose, mobilePdfPreset: opts.mobilePdfPreset, mobileFontSize: opts.mobileFontSize });
       return { format: fmt, ok: true, filename: r.filename, blob: new Blob([r.html], { type: 'text/html;charset=utf-8' }), notes: r.notes };
     }
     if (fmt === 'docx') {
       const resolved = resolveImagesInMarkdown(markdown, images);
-      if (resolved.missing.length) {
-        // Keep notes about missing images; also replace missing image syntax in docx path? convertMarkdownToDocxOffline already notes them
-      }
-      const r = await convertMarkdownToDocxOffline(resolved.markdown, settings, templateId, images, allowRemote);
+      const r = await convertMarkdownToDocxOffline(resolved.markdown, effSettings, templateId, images, allowRemote);
       const extra = resolved.missing.length ? [`未自动读取的本地图片：${resolved.missing.join('、')}（可上传图片或 ZIP 后重试）`] : [];
       return {
         format: fmt,
         ok: true,
-        filename: r.filename,
+        filename: purpose === 'mobile' ? r.filename.replace(/\.docx$/i, '-手机阅读.docx') : r.filename,
         blob: r.blob,
-        notes: [...r.notes, ...extra],
+        notes: [...r.notes, ...extra, ...purposeNotes],
       };
     }
     if (fmt === 'md' || fmt === 'md-clean') {
@@ -222,7 +252,7 @@ export async function convertSingleOffline(
       return { format: fmt, ok: true, filename: `${doc.meta.filename}.txt`, blob: new Blob([text], { type: 'text/plain;charset=utf-8' }), notes: [] };
     }
     if (fmt === 'html-zip') {
-      const r = await buildStandaloneHtmlOffline({ markdown, settings, templateId, images, allowRemote });
+      const r = await buildStandaloneHtmlOffline({ markdown, settings, templateId, images, allowRemote, purpose, mobilePdfPreset: opts.mobilePdfPreset, mobileFontSize: opts.mobileFontSize });
       const stem = r.filename.replace(/\.html$/, '');
       const css = buildDocumentCss(settings, templateId, false);
       const zipBlob = createZipBlob({

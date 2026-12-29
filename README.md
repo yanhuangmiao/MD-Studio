@@ -6,15 +6,15 @@
   <p><em>你的文档，留在你的设备。</em></p>
 
   <p>
-    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.0-beta"><img src="https://img.shields.io/badge/版本-v0.3.0 Beta-2563eb" alt="版本" /></a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.3-beta"><img src="https://img.shields.io/badge/版本-v0.3.3 Beta-2563eb" alt="版本" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/开源协议-GPL--3.0--only-green" alt="许可证 GPL-3.0-only" /></a>
-    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.0-beta"><img src="https://img.shields.io/badge/大小-约_7.7_MB-orange" alt="文件大小约 7.7 MB（7.38 MiB）" /></a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.3-beta"><img src="https://img.shields.io/badge/大小-约_7.7_MB-orange" alt="文件大小约 7.7 MB（7.38 MiB）" /></a>
   </p>
 
   <p>
-    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/download/v0.3.0-beta/MD-Studio-v0.3.0-Offline.html"><strong>【下载单文件离线版 HTML】</strong></a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/download/v0.3.3-beta/MD-Studio-v0.3.3-Offline.html"><strong>【下载单文件离线版 HTML】</strong></a>
     &nbsp;|&nbsp;
-    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.0-beta">查看所有发行版本</a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.3-beta">查看所有发行版本</a>
     &nbsp;|&nbsp;
     <a href="docs/使用教程.md">使用教程</a>
     &nbsp;|&nbsp;
@@ -44,7 +44,7 @@ AI 聊天工具给出的 Markdown 回答，直接粘贴到 Word、网页或打�
 
 ## 三步快速开始
 
-1. **下载并打开**：从上方下载链接保存 `MD-Studio-v0.3.0-Offline.html`，推荐使用 **Microsoft Edge** 或 **Google Chrome** 双击打开（Windows 10/11 已自带 Edge）。
+1. **下载并打开**：从上方下载链接保存 `MD-Studio-v0.3.3-Offline.html`，推荐使用 **Microsoft Edge** 或 **Google Chrome** 双击打开（Windows 10/11 已自带 Edge）。
 2. **粘贴或导入内容**：把 AI 回答或笔记粘贴进左侧编辑器（或点击「打开」选择 `.md`、`.markdown`、`.txt`、含图片的 `.zip` 文件），点击顶部「**智能排版**」自动整理常见格式问题。也可以直接点击「示例」体验内置文档。
 3. **选模板并导出**：在右侧或顶部切换喜欢的模板，点击右上角「**导出**」：
    - **HTML 网页**：生成带侧边目录、深浅色切换、搜索和代码复制按钮的独立网页文件。
@@ -64,6 +64,7 @@ AI 聊天工具给出的 Markdown 回答，直接粘贴到 Word、网页或打�
 | Mermaid 图表 | 支持流程图、思维导图、时序图、甘特图、类图、状态图、饼图、ER 图（`securityLevel: 'strict'`） |
 | 排版模板 | 内置 12 套差异化模板（极简白、Notion、GitHub、学术论文、商务报告、中文精美排版等），支持保存个人模板 |
 | 智能排版 | 本地规则修复标题缺空格、多余空行、列表缩进、表格格式等，提供修改前后 Diff 预览与一键撤销；默认不改动代码块与公式内容 |
+| 手机阅读版导出 | 导出弹窗可选择「打印／正式文档」或「手机阅读」：HTML 响应式重排，PDF 提供 105×190mm 等窄页预设，Word 使用窄页可编辑样式；会记住上次选择（离线版首次默认正式文档） |
 | 图片与 Base64 | 支持本地图片上传、剪贴板粘贴图片、ZIP 内相对路径图片；超长 Base64 编码在编辑器中自动折叠为卡片，不撑爆字数统计 |
 | 媒体查看器 | 点击公式、Mermaid 图表或图片即可放大查看：鼠标滚轮/按钮缩放、拖动平移、手机双指缩放，保留 SVG/KaTeX 矢量清晰度 |
 | 本地保存与草稿 | 自动保存草稿到浏览器本地存储，支持本地历史快照、个人模板、项目 JSON 备份与恢复、离线批量转换打包 ZIP |
@@ -74,9 +75,9 @@ AI 聊天工具给出的 Markdown 回答，直接粘贴到 Word、网页或打�
 
 | 导出格式 | 离线版是否可用 | 排版保留与说明 |
 |---|---|---|
-| **HTML 网页（.html）** | 支持（核心） | 单文件独立网页，内嵌 KaTeX 字体、Mermaid 预渲染矢量图、目录、搜索、代码复制、深浅色主题与图片/公式放大查看器 |
-| **PDF 文档（.pdf）** | 支持（浏览器打印） | 在导出窗口点击打印，选择「另存为 PDF」。文字可搜索复制，公式清晰；请手动取消「页眉和页脚」，按需开启「背景图形」 |
-| **Word 文档（.docx）** | 支持（核心） | 纯前端生成真实 `.docx`（非改后缀 HTML）。标题、段落、表格、超链接可编辑；常规公式转为 OMML，化学/复杂公式自动降级为高清图片并在备注中提示 |
+| **HTML 网页（.html）** | 支持（核心） | 单文件独立网页，内嵌 KaTeX 字体、Mermaid 预渲染矢量图、目录、搜索、代码复制、深浅色主题与图片/公式放大查看器。「手机阅读」用途会启用窄屏响应式阅读栏、抽屉目录，以及表格/代码/超宽公式/宽图表的局部横向滚动 |
+| **PDF 文档（.pdf）** | 支持（浏览器打印） | 在导出窗口点击打印，选择「另存为 PDF」。文字可搜索复制，公式清晰；请手动取消「页眉和页脚」，按需开启「背景图形」。「手机阅读」用途提供 105×190mm（可选 120×210mm / A5）固定窄页预设，不是响应式页面 |
+| **Word 文档（.docx）** | 支持（核心） | 纯前端生成真实 `.docx`（非改后缀 HTML）。标题、段落、表格、超链接可编辑；常规公式转为 OMML，化学/复杂公式自动降级为高清图片并在备注中提示。「手机阅读」用途使用较窄页面、字号与边距，仍是可编辑 DOCX |
 | 网站资源包（.zip） | 实验性 | `index.html` + 独立 CSS 副本的静态资源压缩包 |
 | TXT / Markdown 原稿 / 美化 Markdown | 实验性 | 纯文本提取或导出原始/整理后的 Markdown 源码 |
 | PNG / JPG 长图 | 实验性 | 基于前端截图生成静态长图，不适合跨页长文档精确分页 |
@@ -101,6 +102,12 @@ AI 聊天工具给出的 Markdown 回答，直接粘贴到 Word、网页或打�
 
 ![深色主题界面](docs/screenshots/07-深色主题.png)
 
+### 手机阅读版导出
+
+![手机阅读导出设置](docs/screenshots/11-手机阅读导出设置.png)
+
+![手机阅读版 HTML](docs/screenshots/10-手机阅读版HTML.png)
+
 ---
 
 ## 本地处理与隐私说明
@@ -122,7 +129,7 @@ AI 聊天工具给出的 Markdown 回答，直接粘贴到 Word、网页或打�
 | Chromium 自动化测试浏览器（Playwright） | 已实测：`file://` 直接打开、编辑预览、模板下拉、HTML/DOCX 导出、XSS 防护、9 类 Mermaid、数学公式、打印模拟 |
 | Microsoft Edge | 与测试用 Chromium 同为 Chromium 内核；发行前在本机系统 Edge 上通过自动化连接实测打开与核心功能（详见发布报告） |
 | Windows Microsoft Word 16（桌面版 Word） | 已实测用 COM 打开导出的 `.docx`，原生公式对象（OMML）可识别，可正常另存为 PDF |
-| 手机/平板模拟视口（320×568 至 1024×768） | 已做浏览器尺寸模拟：单栏切换与底部操作栏正常，页面横向溢出为 0（**属于模拟视口测试，不是手机真机测试**） |
+| 手机/平板模拟视口（320×568 至 1024×768） | 已做浏览器尺寸模拟：移动端单栏工作台、预览适应宽度、模板切换与手机阅读版导出 HTML 均已检查（**属于模拟视口测试，不是手机真机测试**） |
 | Google Chrome、Firefox、Safari、WPS Office | 尚未逐一实测；Chrome 与 Edge 同为 Chromium 内核。手机浏览器对本地 HTML 的下载支持因机型而异 |
 
 ---
@@ -134,7 +141,9 @@ AI 聊天工具给出的 Markdown 回答，直接粘贴到 Word、网页或打�
 3. **草稿存储受浏览器策略影响**：部分浏览器在 `file://` 协议或隐私模式下会限制或清除 `localStorage`，重要文档请及时导出 Markdown 或使用顶部「备份」按钮保存项目 JSON。
 4. **文件名保存方式**：在支持 File System Access API 的 Chromium 浏览器中可弹出「另存为」选择目录；其他浏览器会下载到浏览器默认下载文件夹。
 5. **超大文档性能**：单文件包含 Mermaid 与全部数学字体（约 7.7 MB（7.38 MiB）），首次解析需数秒；包含数百个复杂公式或大量超大 Base64 图片的超长文档可能出现短暂卡顿。
-6. **Windows 桌面版与 Android 版**：项目正在同步完善 Windows 桌面版（原生另存为、Pandoc 引擎）和 Android 客户端，但**本次开源发行仅公开 MD Studio Offline 单文件离线版**，其余形态仍在内部测试与优化中。
+6. **手机阅读版是导出排版，不是实时预览模式**：选择「手机阅读」只影响导出的 HTML/PDF/Word，不改变编辑器实时预览的模板样式。HTML 会随屏幕宽度重排；PDF 与 Word 仍是固定页面，不会像网页一样动态重排。
+7. **手机真机体验尚未逐一验证**：窄屏界面、触摸滚动、系统打印和文件保存已在 Chromium 模拟视口检查，但 Android 真机 WebView、iOS Safari 与各品牌文件管理器尚未完成逐一实测。
+8. **Windows 桌面版与 Android 版**：项目正在同步完善 Windows 桌面版（原生另存为、Pandoc 引擎）和 Android 客户端，但**本次开源发行仅公开 MD Studio Offline 单文件离线版**，其余形态仍在内部测试与优化中。
 
 ---
 
@@ -148,7 +157,7 @@ npm --prefix frontend ci
 npm --prefix frontend run build:offline
 ```
 
-构建结果位于 `frontend/dist-offline/MD-Studio-0.3.0-Offline.html`。
+构建结果位于 `frontend/dist-offline/MD-Studio-0.3.3-Offline.html`。
 
 详细构建说明、测试命令与目录结构请阅读：[docs/开发与构建.md](docs/开发与构建.md)。
 
