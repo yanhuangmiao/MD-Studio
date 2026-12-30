@@ -2,9 +2,9 @@
 
 本项目遵循公开语义化版本号与 GitHub Pre-release 标记 Beta 测试版本。
 
-## [v0.3.3 Beta] — 移动端界面与手机阅读版导出优化（Pre-release）
+## [v0.3.4 Beta] — 移动端界面与手机阅读版导出优化（Pre-release）
 
-这是 MD Studio Offline 的公开测试更新，重点改善手机上的操作与文档阅读体验。Windows 桌面版与 Android 客户端仍处于内部测试阶段，本次 Release 不提供它们的下载。
+这是 MD Studio 的公开测试更新，重点改善手机上的操作与文档阅读体验。本次 Release 同时提供单文件离线 HTML、Windows 桌面版（EXE / 便携 ZIP）和 Android Debug APK；Windows 与 Android 属于 Beta 测试包，仍需继续验证不同机型和系统环境。
 
 ### 本次更新
 
@@ -21,7 +21,7 @@
 - PDF 与 Word 是固定页面格式；「手机阅读」提供窄页与样式预设，不是随屏幕动态重排。
 - PDF 导出依赖浏览器「打印 → 另存为 PDF」，需手动关闭打印页眉页脚。
 - mhchem 化学方程式在 Word 中以高清图片插入而非原生可编辑公式；Word 目录为域代码，需按 F9 更新。
-- 手机界面与导出阅读器已完成 Chromium 模拟视口检查；Android 真机、iOS Safari 与 WPS Office 尚未逐一实测。
+- 手机界面与导出阅读器已完成 Chromium 模拟视口检查和部分 Android 真机检查；其它 Android 浏览器、iOS Safari、WPS Office 及不同品牌机型尚未逐一实测。
 
 ## [v0.3.0 Beta] — 首次公开发行（Pre-release）
 

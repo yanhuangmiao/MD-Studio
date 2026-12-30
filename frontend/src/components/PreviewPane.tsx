@@ -5,6 +5,7 @@ import { buildDocumentCss } from '../lib/styles';
 import { RenderedDocument, StyleSettings } from '../lib/types';
 import { resolveImagesInMarkdown } from '../lib/browserFiles';
 import { renderMermaidSvg } from '../lib/mermaidLoader';
+import { sanitizeMermaidSvg } from '../lib/mermaidSanitize';
 import { buildMediaViewerJs, MEDIA_VIEWER_CSS } from '../lib/mediaViewer';
 import { isSafeImageSrc, describeImageSource } from '../lib/imageRules';
 import { MERMAID_RESPONSIVE_JS } from '../lib/standaloneHtml';
@@ -85,11 +86,13 @@ export default function PreviewPane({
     const scriptCsp = `default-src 'none'; img-src data: blob: ${allowRemote ? 'https: http:' : ''}; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'none';`;
     const viewerJs = buildMediaViewerJs({ hostInParent: true, allowRemote }).replace(/<\/script/gi, '<\\/script');
     return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
 <meta http-equiv="Content-Security-Policy" content="${scriptCsp}">
 <style>${katexInlineCss}</style>
 <style id="mds-doc-style">${css}</style>
 <style>
 ${MEDIA_VIEWER_CSS}
+html { color-scheme: only light; }
 html, body { background: #eef0f4; }
 body { margin: 0; padding: 22px 20px 60px; }
 #zoom-wrap { transform-origin: top left; margin: 0 auto; width: 100%; max-width: 100%; }
@@ -181,7 +184,7 @@ body { margin: 0; padding: 22px 20px 60px; }
         try {
           const svg = await renderMermaidSvg(src, theme);
           if (cancelled || seq !== renderSeqRef.current) return;
-          const cleanSvg = DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_TAGS: ['foreignObject'], ADD_ATTR: ['viewBox', 'preserveAspectRatio'] });
+          const cleanSvg = sanitizeMermaidSvg(svg);
           if (mermaidSvgCache.size > 80) mermaidSvgCache.clear();
           mermaidSvgCache.set(cacheKey, cleanSvg);
           block.innerHTML = `<div class="mermaid-svg">${cleanSvg}</div>`;

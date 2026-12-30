@@ -124,7 +124,7 @@ function offlineSingleFilePlugin(): Plugin {
         if (/<link[^>]+rel=["']stylesheet["'][^>]+href=/i.test(realHead)) {
           throw new Error('离线单文件构建失败：发现外部 stylesheet link');
         }
-        const version = process.env.MDSTUDIO_VERSION || 'v0.3.3';
+        const version = process.env.MDSTUDIO_VERSION || 'v0.3.4';
         const noticeTag = `<script type="application/json" id="mdstudio-third-party-notices">${JSON.stringify(noticesJson).replace(/<\/script/gi, '<\\/script').replace(/</g, '\\u003c')}</script>`;
         const licenseMeta = '<meta name="license" content="GPL-3.0-only">';
         const authorMeta = '<meta name="author" content="yanhuangmiao">';

@@ -50,17 +50,17 @@ setTimeout(adjustMmd,2000);
 
 export const EXPORT_INTERACTIVE_JS = [
   '(function(){',
-  'var bar=document.getElementById("read-progress"),topBtn=document.getElementById("back-top");',
+  'var bar=document.getElementById("read-progress"),topBtn=document.getElementById("reader-top-btn");',
   'var searchInput=document.getElementById("doc-search"),searchCount=document.getElementById("search-count");',
   'var tocLinks=Array.prototype.slice.call(document.querySelectorAll(".side-toc a"));',
   'var headings=Array.prototype.slice.call(document.querySelectorAll(".doc-body h1,.doc-body h2,.doc-body h3,.doc-body h4"));',
   'var marks=[],activeIdx=-1;',
   'function onScroll(){var doc=document.documentElement,max=doc.scrollHeight-window.innerHeight,pct=max>0?(window.scrollY/max)*100:100;',
-  'if(bar)bar.style.width=pct.toFixed(2)+"%";if(topBtn)topBtn.style.display=(window.scrollY>400&&max-window.scrollY>180)?"flex":"none";',
+  'if(bar)bar.style.width=pct.toFixed(2)+"%";',
   'var currentId="";for(var i=0;i<headings.length;i++){if(headings[i].getBoundingClientRect().top<=120)currentId=headings[i].id;}',
   'tocLinks.forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+currentId);});}',
   'window.addEventListener("scroll",onScroll,{passive:true});onScroll();',
-  'if(topBtn)topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});',
+  'if(topBtn)topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});if(readerBar){readerBar.classList.remove("more-open");}if(moreToggle){moreToggle.setAttribute("aria-expanded","false");}});',
   'function copyText(txt,btn){function done(){if(btn){var old=btn.textContent;btn.textContent="已复制";setTimeout(function(){btn.textContent=old;},1500);}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done).catch(function(){fallbackCopy(txt);done();});}else{fallbackCopy(txt);done();}}',
   'function fallbackCopy(txt){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.left="-9999px";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);}',
   'document.addEventListener("click",function(e){var t=e.target;var btn=t&&t.closest?t.closest(".code-copy-btn"):null;if(btn){e.preventDefault();e.stopPropagation();var wrap=btn.closest(".code-block-wrap");var code=wrap?wrap.getAttribute("data-code"):"";if(!code){var ce=wrap&&wrap.querySelector("code");code=ce?(ce.innerText||ce.textContent||""):"";}copyText(code,btn);}});',
@@ -95,7 +95,8 @@ export const EXPORT_INTERACTIVE_JS = [
 
 export function buildReaderCss(): string {
   return `
-body { background: #f4f5f7; color: #1f2328; font-family: -apple-system, "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+html { color-scheme: light dark; }
+body { background: #f4f5f7; color: #1f2328; font-family: -apple-system, "Noto Sans SC", "Microsoft YaHei", sans-serif; color-scheme: light dark; }
 .reader-topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 10px 20px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid #e5e7eb; flex-wrap: nowrap; }
 .reader-topbar button, .reader-topbar input { font-size: 13px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; color: #374151; padding: 6px 10px; outline: none; }
 .reader-topbar button { cursor: pointer; }
@@ -115,11 +116,10 @@ body { background: #f4f5f7; color: #1f2328; font-family: -apple-system, "Noto Sa
 .side-toc a:hover, .side-toc a.active { background: #eff6ff; color: #1d4ed8; }
 .reader-main { flex: 1; min-width: 0; }
 .doc-page { border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.05); }
-#back-top { position: fixed; right: 28px; bottom: 28px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #d1d5db; background: #fff; color: #374151; font-size: 18px; cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,.12); z-index: 60; }
 mark.search-hit { background: #fde047; color: inherit; padding: 0 2px; }
 mark.search-current { background: #f59e0b; color: #fff; }
 body.toc-collapsed .side-toc { display: none; }
-body.reader-dark { background: #0f141d; color: #e5e7eb; }
+body.reader-dark { background: #0f141d; color: #e5e7eb; color-scheme: dark; }
 body.reader-dark .reader-topbar, body.reader-dark .side-toc { background: #171d29; border-color: #2a3346; color: #d1d5db; }
 body.reader-dark .reader-topbar button, body.reader-dark .reader-topbar input, body.reader-dark .side-toc input { background: #222b3b; color: #e5e7eb; border-color: #374151; }
 body.reader-dark .side-toc .side-toc-head { color: #f3f4f6; }
@@ -130,6 +130,18 @@ body.reader-dark .doc-body h1, body.reader-dark .doc-body h2, body.reader-dark .
 body.reader-dark .doc-body table th, body.reader-dark .doc-body table td { border-color: #2d3748; }
 body.reader-dark .doc-body table th { background: #1f2735; }
 body.reader-dark .doc-body pre { background: #0d1117 !important; color: #c9d1d9; }
+body.reader-dark .doc-body a { color: #7cb7ff !important; text-decoration-color: #4b6b91 !important; }
+body.reader-dark .doc-body blockquote { background: #1a2230 !important; color: #cbd5e1 !important; border-left-color: #4b6b91 !important; }
+body.reader-dark .doc-body blockquote p, body.reader-dark .doc-body blockquote li, body.reader-dark .doc-body blockquote strong, body.reader-dark .doc-body blockquote em { color: inherit !important; }
+body.reader-dark .doc-body hr { border-color: #2d3748 !important; }
+body.reader-dark .doc-body .hljs-keyword, body.reader-dark .doc-body .hljs-selector-tag, body.reader-dark .doc-body .hljs-literal, body.reader-dark .doc-body .hljs-section, body.reader-dark .doc-body .hljs-doctag, body.reader-dark .doc-body .hljs-type, body.reader-dark .doc-body .hljs-name { color: #ff7b72; }
+body.reader-dark .doc-body .hljs-string, body.reader-dark .doc-body .hljs-title, body.reader-dark .doc-body .hljs-attr, body.reader-dark .doc-body .hljs-attribute, body.reader-dark .doc-body .hljs-symbol, body.reader-dark .doc-body .hljs-bullet, body.reader-dark .doc-body .hljs-addition, body.reader-dark .doc-body .hljs-template-tag, body.reader-dark .doc-body .hljs-template-variable { color: #a5d6ff; }
+body.reader-dark .doc-body .hljs-comment, body.reader-dark .doc-body .hljs-quote, body.reader-dark .doc-body .hljs-meta { color: #8b949e; }
+body.reader-dark .doc-body .hljs-number, body.reader-dark .doc-body .hljs-regexp, body.reader-dark .doc-body .hljs-variable, body.reader-dark .doc-body .hljs-property, body.reader-dark .doc-body .hljs-params { color: #79c0ff; }
+body.reader-dark .doc-body .hljs-built_in, body.reader-dark .doc-body .hljs-class .hljs-title { color: #ffa657; }
+body.reader-dark .doc-body .hljs-tag { color: #7ee787; }
+body.reader-dark .doc-body .hljs-subst { color: #c9d1d9; }
+body.reader-dark .mermaid-block .mermaid-raw summary { color: #334155 !important; }
 body.reader-dark .table-scroll { border-color: #2d3748; }
 body.reader-dark .mermaid-block { background: #f8fafc !important; border: 1px solid #334155; border-radius: 10px; padding: 10px; }
 body.reader-dark .mermaid-block svg text,
@@ -164,10 +176,9 @@ body.reader-dark .mmd-hint { color: #94a3b8; }
   .doc-body pre { font-size: 12.5px; }
   .mermaid-block { padding: 8px 4px; }
   .mermaid-block svg { max-width: 100% !important; height: auto !important; }
-  #back-top { right: 12px; bottom: 14px; width: 36px; height: 36px; opacity: .9; }
 }
 @media print {
-  .reader-topbar, .side-toc, #back-top, #read-progress, .mmd-hint { display: none !important; }
+  .reader-topbar, .side-toc, #read-progress, .mmd-hint { display: none !important; }
   .reader-layout { display: block; padding: 0; max-width: none; }
   .doc-page { box-shadow: none !important; border-radius: 0 !important; }
 }
@@ -201,7 +212,7 @@ export function assembleStandaloneHtml(opts: {
   const topbar =
     opts.interactive === false
       ? ''
-      : `<div id="read-progress"></div><header class="reader-topbar no-print"><button id="toc-toggle" type="button">目录</button><strong class="reader-title">${escape(doc.meta.title)}</strong><button id="reader-more-toggle" type="button" aria-expanded="false" aria-controls="reader-tools">更多</button><div id="reader-tools" class="reader-tools"><input id="doc-search" placeholder="文档内搜索 (Enter 下一个)" /><span id="search-count"></span><button id="theme-toggle" type="button">深浅色</button><button id="print-btn" type="button">打印</button></div></header>`;
+      : `<div id="read-progress"></div><header class="reader-topbar no-print"><button id="toc-toggle" type="button">目录</button><strong class="reader-title">${escape(doc.meta.title)}</strong><button id="reader-more-toggle" type="button" aria-expanded="false" aria-controls="reader-tools">更多</button><div id="reader-tools" class="reader-tools"><input id="doc-search" placeholder="文档内搜索 (Enter 下一个)" /><span id="search-count"></span><button id="theme-toggle" type="button">深浅色</button><button id="reader-top-btn" type="button">顶部</button><button id="print-btn" type="button">打印</button></div></header>`;
   const mermaidInit = opts.mermaidScriptInline
     ? `<script>${opts.mermaidScriptInline.replace(/<\/script>/gi, '<\\/script>')}</script><script>(function(){if(!window.mermaid)return;mermaid.initialize({startOnLoad:false,securityLevel:'strict'});var els=document.querySelectorAll('.mermaid-block');els.forEach(function(block,i){var pre=block.querySelector('pre');var src=pre?(pre.textContent||''):(block.getAttribute('data-mermaid-source')||'');window.mermaid.render('mmd-'+Date.now()+'-'+i,src).then(function(r){block.innerHTML=r.svg;}).catch(function(e){});});})();</script>`
     : '';
@@ -214,6 +225,7 @@ export function assembleStandaloneHtml(opts: {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <meta name="generator" content="MD Studio - Markdown 智能文档工坊">
 <meta name="license" content="GPL-3.0-only">
 <title>${escape(doc.meta.title)}</title>
@@ -230,7 +242,6 @@ ${topbar}
 ${sideToc}
 <main class="reader-main">${doc.html}</main>
 </div>
-<button id="back-top" type="button" title="返回顶部" class="no-print">↑</button>
 <script>${opts.interactive === false ? '' : EXPORT_INTERACTIVE_JS + IMAGE_GUARD_SCRIPT + MERMAID_RESPONSIVE_JS}</script>
 ${opts.interactive === false ? '' : `<script>${buildMediaViewerJs({ hostInParent: false, allowRemote: opts.allowRemote })}</script>`}
 ${mermaidInit}

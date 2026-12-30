@@ -123,7 +123,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 body.mobile-reader { background: #ffffff; }
 body.mobile-reader .reader-layout { display: block; width: 100%; max-width: 860px; margin: 0 auto; padding: 0 0 64px; box-sizing: border-box; }
 body.mobile-reader .reader-main { width: 100%; min-width: 0; max-width: 100%; }
-body.mobile-reader .reader-topbar { padding: 8px 10px; gap: 6px; flex-wrap: nowrap; overflow: visible; position: relative; }
+body.mobile-reader .reader-topbar { padding: 4px 10px; gap: 6px; flex-wrap: nowrap; overflow: visible; position: sticky; top: 0; z-index: 180; }
 body.mobile-reader .reader-topbar button { flex-shrink: 0; min-height: 36px; padding: 6px 9px; white-space: nowrap; }
 body.mobile-reader .reader-title { font-size: 13px !important; max-width: none !important; flex: 1 1 auto; min-width: 0; }
 @media (max-width: 640px) {
@@ -254,7 +254,6 @@ body.mobile-reader .side-toc {
 }
 body.mobile-reader.toc-collapsed .side-toc { transform: translateX(-105%); visibility: hidden; box-shadow: none; }
 body.mobile-reader:not(.toc-collapsed)::after { content: ''; position: fixed; inset: 0; background: rgba(15,23,42,.35); z-index: 210; }
-#back-top { right: 14px !important; bottom: 18px !important; width: 38px !important; height: 38px !important; }
 body.reader-dark.mobile-reader { background: #161b26; }
 body.reader-dark.mobile-reader .side-toc { background: #171d29; }
 @media (min-width: 768px) {
@@ -269,7 +268,7 @@ body.reader-dark.mobile-reader .side-toc { background: #171d29; }
 }
 @media print {
   body.mobile-reader::after { display: none !important; content: none !important; }
-  body.mobile-reader .reader-topbar, body.mobile-reader #back-top, body.mobile-reader #read-progress, body.mobile-reader .mmd-hint { display: none !important; }
+  body.mobile-reader .reader-topbar, body.mobile-reader #read-progress, body.mobile-reader .mmd-hint { display: none !important; }
   body.mobile-reader .side-toc { display: none !important; }
   body.mobile-reader .reader-layout { max-width: none !important; padding: 0 !important; }
   body.mobile-reader .doc-page { max-width: none !important; width: 100% !important; padding: 0 !important; font-size: ${fs}px !important; }

@@ -8,6 +8,7 @@ import { ExportFormat, StyleSettings, RenderedDocument } from './types';
 import { convertMarkdownToDocxOffline } from './docxOffline';
 import { analyzeMath } from './mathEngine';
 import { renderMermaidSvg } from './mermaidLoader';
+import { sanitizeMermaidSvg } from './mermaidSanitize';
 import { isSafeImageSrc, describeImageSource } from './imageRules';
 import katexInlineCssRaw from '../assets/katex-inline.css?raw';
 import { ExportPurpose, MobilePdfPreset, resolveExportSettings, DEFAULT_MOBILE_FONT_SIZE, clampMobileFontSize } from './mobileReading';
@@ -72,7 +73,7 @@ export function injectMermaidSvgsIntoHtml(bodyHtml: string, svgs: string[]): str
     const src = pre?.textContent || block.getAttribute('data-mermaid-source') || '';
     const svg = svgs[i];
     if (svg) {
-      const cleanSvg = DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_TAGS: ['foreignObject'], FORBID_TAGS: ['style'], ADD_ATTR: ['xmlns', 'viewBox', 'preserveAspectRatio', 'dominant-baseline'] });
+      const cleanSvg = sanitizeMermaidSvg(svg);
       block.innerHTML = `<div class="mermaid-svg">${cleanSvg}</div>`;
       block.setAttribute('data-rendered', '1');
       // Also include source in collapsible details for transparency
@@ -142,9 +143,10 @@ export async function buildStandaloneHtmlOffline(opts: {
   const s = { ...settings };
   const doc = renderMarkdown(resolved.markdown, s, templateId, { preview: false });
   const { svgs, errors } = await renderMermaidSvgsInDocument(document, resolved.markdown);
-  const bodyWithMermaid = injectMermaidSvgsIntoHtml(doc.bodyHtml, svgs);
-  // Sanitize the inner HTML fragment (without outer <article> so watermark stays if allowed — re-add watermark explicitly)
-  const cleanInner = sanitizeDocumentHtml(bodyWithMermaid, allowRemote);
+  // Sanitize the document body first, then inject the already-sanitized Mermaid SVGs.
+  // Running whole-body DOMPurify after injection would empty the <foreignObject> labels again.
+  const sanitizedBody = sanitizeDocumentHtml(doc.bodyHtml, allowRemote);
+  const cleanInner = injectMermaidSvgsIntoHtml(sanitizedBody, svgs);
   const wm = s.watermark ? `<div class="doc-watermark" aria-hidden="true"><span>${escapeXml(s.watermark)}</span></div>` : '';
   const finalDoc: RenderedDocument = {
     ...doc,
@@ -163,10 +165,6 @@ export async function buildStandaloneHtmlOffline(opts: {
     purpose,
     mobileFontSize: clampMobileFontSize(opts.mobileFontSize || baseSettings.bodySize || DEFAULT_MOBILE_FONT_SIZE),
   });
-  if (!interactive) {
-    // Ensure print-only HTML never loads remote assets or reader chrome
-    html = html.replace(/<button id="back-top"[^>]*>.*?<\/button>/s, '');
-  }
   const notes = [...errors];
   if (resolved.missing.length) {
     notes.push(`以下本地图片未能自动读取，已保留原始引用位置，建议先通过「打开文件」上传图片或 ZIP：${resolved.missing.slice(0, 10).join('、')}`);

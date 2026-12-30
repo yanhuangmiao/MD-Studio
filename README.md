@@ -6,15 +6,19 @@
   <p><em>你的文档，留在你的设备。</em></p>
 
   <p>
-    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.3-beta"><img src="https://img.shields.io/badge/版本-v0.3.3 Beta-2563eb" alt="版本" /></a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.4-beta"><img src="https://img.shields.io/badge/版本-v0.3.4 Beta-2563eb" alt="版本" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/开源协议-GPL--3.0--only-green" alt="许可证 GPL-3.0-only" /></a>
-    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.3-beta"><img src="https://img.shields.io/badge/大小-约_7.7_MB-orange" alt="文件大小约 7.7 MB（7.38 MiB）" /></a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.4-beta"><img src="https://img.shields.io/badge/大小-约_7.7_MB-orange" alt="文件大小约 7.7 MB（7.38 MiB）" /></a>
   </p>
 
   <p>
-    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/download/v0.3.3-beta/MD-Studio-v0.3.3-Offline.html"><strong>【下载单文件离线版 HTML】</strong></a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/download/v0.3.4-beta/MD-Studio-v0.3.4-Offline.html"><strong>【下载单文件离线版 HTML】</strong></a>
     &nbsp;|&nbsp;
-    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.3-beta">查看所有发行版本</a>
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/download/v0.3.4-beta/MD-Studio-v0.3.4-Windows.exe">Windows 版</a>
+    &nbsp;|&nbsp;
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/download/v0.3.4-beta/MD-Studio-v0.3.4-Android-debug.apk">Android 测试版</a>
+    &nbsp;|&nbsp;
+    <a href="https://github.com/yanhuangmiao/MD-Studio/releases/tag/v0.3.4-beta">查看所有发行版本</a>
     &nbsp;|&nbsp;
     <a href="docs/使用教程.md">使用教程</a>
     &nbsp;|&nbsp;
@@ -38,13 +42,15 @@ AI 聊天工具给出的 Markdown 回答，直接粘贴到 Word、网页或打�
 
 > 下载的只是一个 `.html` 文件，不是安装程序。你可以用文本编辑器查看它的内容，也可以参考本文末尾的构建说明从源代码自行编译。
 
+> **v0.3.4 Beta 同时提供 Windows 与 Android 测试包**：Windows 单文件 EXE、便携 ZIP 和 Android Debug APK 均可在同一 Release 的 Assets 中下载。它们仍属于 Beta 预发布版本，使用前请先备份重要文档；对应源码与构建脚本随 Release 的对应源码包提供。
+
 ![MD Studio 主界面](docs/screenshots/01-软件主界面.png)
 
 ---
 
 ## 三步快速开始
 
-1. **下载并打开**：从上方下载链接保存 `MD-Studio-v0.3.3-Offline.html`，推荐使用 **Microsoft Edge** 或 **Google Chrome** 双击打开（Windows 10/11 已自带 Edge）。
+1. **下载并打开**：从上方下载链接保存 `MD-Studio-v0.3.4-Offline.html`，推荐使用 **Microsoft Edge** 或 **Google Chrome** 双击打开（Windows 10/11 已自带 Edge）。
 2. **粘贴或导入内容**：把 AI 回答或笔记粘贴进左侧编辑器（或点击「打开」选择 `.md`、`.markdown`、`.txt`、含图片的 `.zip` 文件），点击顶部「**智能排版**」自动整理常见格式问题。也可以直接点击「示例」体验内置文档。
 3. **选模板并导出**：在右侧或顶部切换喜欢的模板，点击右上角「**导出**」：
    - **HTML 网页**：生成带侧边目录、深浅色切换、搜索和代码复制按钮的独立网页文件。
@@ -81,7 +87,7 @@ AI 聊天工具给出的 Markdown 回答，直接粘贴到 Word、网页或打�
 | 网站资源包（.zip） | 实验性 | `index.html` + 独立 CSS 副本的静态资源压缩包 |
 | TXT / Markdown 原稿 / 美化 Markdown | 实验性 | 纯文本提取或导出原始/整理后的 Markdown 源码 |
 | PNG / JPG 长图 | 实验性 | 基于前端截图生成静态长图，不适合跨页长文档精确分页 |
-| EPUB / RTF / LaTeX 完整源码 | 离线版不提供 | 需要 Pandoc 引擎，界面中已禁用并注明原因（属于尚在内部测试的桌面完整版能力，本次未公开下载） |
+| EPUB / RTF / LaTeX 完整源码 | 离线版不提供 | 需要 Pandoc 引擎，界面中已禁用并注明原因（Windows 桌面完整版支持） |
 
 ### 数学公式与化学方程式效果
 
@@ -143,7 +149,7 @@ AI 聊天工具给出的 Markdown 回答，直接粘贴到 Word、网页或打�
 5. **超大文档性能**：单文件包含 Mermaid 与全部数学字体（约 7.7 MB（7.38 MiB）），首次解析需数秒；包含数百个复杂公式或大量超大 Base64 图片的超长文档可能出现短暂卡顿。
 6. **手机阅读版是导出排版，不是实时预览模式**：选择「手机阅读」只影响导出的 HTML/PDF/Word，不改变编辑器实时预览的模板样式。HTML 会随屏幕宽度重排；PDF 与 Word 仍是固定页面，不会像网页一样动态重排。
 7. **手机真机体验尚未逐一验证**：窄屏界面、触摸滚动、系统打印和文件保存已在 Chromium 模拟视口检查，但 Android 真机 WebView、iOS Safari 与各品牌文件管理器尚未完成逐一实测。
-8. **Windows 桌面版与 Android 版**：项目正在同步完善 Windows 桌面版（原生另存为、Pandoc 引擎）和 Android 客户端，但**本次开源发行仅公开 MD Studio Offline 单文件离线版**，其余形态仍在内部测试与优化中。
+8. **Windows 桌面版与 Android 版**：v0.3.4 Beta 已在同一 Release 提供 Windows 单文件/便携版与 Android Debug APK 测试包；它们仍处于 Beta 阶段，部分系统组合与真机场景尚待后续验证，日常优先推荐单文件离线 HTML 版。
 
 ---
 
@@ -157,7 +163,7 @@ npm --prefix frontend ci
 npm --prefix frontend run build:offline
 ```
 
-构建结果位于 `frontend/dist-offline/MD-Studio-0.3.3-Offline.html`。
+构建结果位于 `frontend/dist-offline/MD-Studio-0.3.4-Offline.html`。
 
 详细构建说明、测试命令与目录结构请阅读：[docs/开发与构建.md](docs/开发与构建.md)。
 
@@ -169,7 +175,7 @@ npm --prefix frontend run build:offline
 ## 未来规划（简要）
 
 - 优先继续打磨 MD Studio Offline 的数学公式兼容性、Word 转换质量与移动端体验。
-- Windows 桌面完整版和 Android 客户端在内部测试稳定后，再评估后续公开发布计划。
+- 继续验证 Windows 桌面版和 Android 客户端的真机、系统保存与 Office 兼容性，再逐步提高版本稳定度。
 - 浏览器扩展程序与在线网站当前为**暂缓**状态，仅保留长期构想。
 
 更新记录见 [CHANGELOG.md](CHANGELOG.md) 与各版本 Release Notes。
